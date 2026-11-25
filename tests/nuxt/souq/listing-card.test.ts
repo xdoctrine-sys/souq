@@ -53,6 +53,8 @@ function makeListing(overrides: Partial<SouqListing> = {}): SouqListing {
     attributes: [],
     state: 'active',
     taxonomyVersion: 1,
+    lockVersion: 0,
+    expiresAt: null,
     ...overrides,
   }
 }

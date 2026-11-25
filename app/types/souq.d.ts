@@ -53,6 +53,10 @@ export interface SouqListing {
   attributes: SouqListingAttribute[]
   state: SouqListingState
   taxonomyVersion: number
+  /** Optimistic-locking version to echo back on update/state/renew; a mismatch is a 409. */
+  lockVersion: number
+  /** ISO 8601 expiry instant, or `null` when the listing never expires. */
+  expiresAt: string | null
 }
 
 /**
