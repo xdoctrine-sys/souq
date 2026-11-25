@@ -201,3 +201,17 @@ describe('souq listing card refresh', () => {
     expect(wrapper.find('.souq-listing-card-state').text()).toBe('Sold')
   })
 })
+
+describe('souq listing contract compatibility', () => {
+  it('accepts a listing from a server that predates lockVersion and expiresAt', () => {
+    // `lockVersion` and `expiresAt` are optional so the two fields can roll out
+    // server-first (or client-first) without a version skew breaking the build:
+    // dropping them here fails `pnpm test:typecheck` if they ever become required.
+    const legacy: SouqListing = { ...makeListing() }
+    delete legacy.lockVersion
+    delete legacy.expiresAt
+    const wrapper = mountCard(makeStatus(legacy))
+    expect(wrapper.find('.souq-listing-card').exists()).toBe(true)
+    expect(wrapper.find('.souq-listing-card-title').text()).toBe('Toyota Land Cruiser 2019')
+  })
+})
