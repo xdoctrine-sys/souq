@@ -80,3 +80,25 @@ describe('useTranslation when the on-device model is available', () => {
     expect(translation.text).toBe('<p>Hello from SOUQ</p>')
   })
 })
+
+describe('useTranslation when the availability probe rejects', () => {
+  it('disables the translation instead of rejecting during setup', async () => {
+    const availability = vi.fn().mockRejectedValue(new Error('on-device service unavailable'))
+    const create = vi.fn()
+    Object.assign(globalThis, {
+      Translator: { availability, create },
+      LanguageDetector: { availability: vi.fn().mockResolvedValue('available'), create: vi.fn() },
+    })
+    const useTranslation = await loadUseTranslation()
+
+    // `StatusBody.vue` awaits `useTranslation(...)` inside its `setup`; before the fix a
+    // rejected `Translator.availability()` propagated out of here and broke the whole
+    // component (so the status was never rendered). It must only disable the translation.
+    const { enabled, translation } = await useTranslation(makeStatus('fr'), 'en')
+
+    expect(enabled).toBe(false)
+    expect(translation.visible).toBe(false)
+    expect(availability).toHaveBeenCalledWith({ sourceLanguage: 'fr', targetLanguage: 'en' })
+    expect(create).not.toHaveBeenCalled()
+  })
+})
