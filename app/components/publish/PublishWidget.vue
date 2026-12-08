@@ -348,7 +348,9 @@ const languageDetectorInGlobalThis = 'LanguageDetector' in globalThis
 let supportsLanguageDetector = !optimizeForLowPerformanceDevice.value && languageDetectorInGlobalThis && await (globalThis as any).LanguageDetector.availability().then((availability: string) => availability === 'available').catch(() => false)
 let languageDetector: { detect: (arg0: string, option: { signal: AbortSignal }) => any }
 // If the API is supported, but the model not loaded yet…
-if (languageDetectorInGlobalThis && !supportsLanguageDetector) {
+// `optimizeForLowPerformanceDevice` must also gate the download: without it, a device
+// that disabled detection would still pay for `create()` (model download + memory).
+if (languageDetectorInGlobalThis && !optimizeForLowPerformanceDevice.value && !supportsLanguageDetector) {
   // …trigger the model download
   (globalThis as any).LanguageDetector.create().then((_languageDetector: { detect: (arg0: string) => any }) => {
     supportsLanguageDetector = true

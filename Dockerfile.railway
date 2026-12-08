@@ -1,4 +1,4 @@
-FROM docker.io/library/node:lts-alpine AS base
+FROM docker.io/library/node:24-alpine AS base
 
 # Prepare work directory
 WORKDIR /elk

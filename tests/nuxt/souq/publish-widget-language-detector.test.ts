@@ -58,9 +58,17 @@ mockNuxtImport('useTiptap', () => () => ({
   editor: { value: { getHTML: () => model.editorHtml.value } },
 }))
 
-mockNuxtImport('useUserSettings', () => () => ({
-  value: { preferences: {}, language: 'en', disabledTranslationLanguages: [] },
+/**
+ * Backs the `useUserSettings` mock so individual tests can toggle preferences
+ * (`optimizeForLowPerformanceDevice` in particular) without re-mocking the module.
+ */
+const userSettingsMock = vi.hoisted(() => ({
+  preferences: {} as Record<string, unknown>,
+  language: 'en',
+  disabledTranslationLanguages: [] as string[],
 }))
+
+mockNuxtImport('useUserSettings', () => () => ({ value: userSettingsMock }))
 
 // `currentUser` is read by `usePublish` (preferred language) and by the form template.
 mockNuxtImport('currentUser', () => currentUserMock)
@@ -163,6 +171,7 @@ beforeEach(() => {
   vi.clearAllMocks()
   unhandled.length = 0
   process.on('unhandledRejection', onUnhandledRejection)
+  userSettingsMock.preferences = {}
   model.editorHtml.value = '<p>Bonjour, ceci est un brouillon de test assez long.</p>'
   model.publish.mockResolvedValue({ id: 'status-1', content: '<p>x</p>' } as unknown as mastodon.v1.Status)
   stubOnDeviceModelApi()
@@ -286,6 +295,30 @@ describe('publish form when the on-device model API is broken', () => {
     await wrapper.find('.publish-button').trigger('click')
     await flushRejections()
     expect(model.publish).toHaveBeenCalledTimes(1)
+    expect(errors).toEqual([])
+    wrapper.unmount()
+  })
+
+  it('skips detection entirely when the device is optimised for low performance', async () => {
+    // The user opted out of on-device language detection for performance: the setup
+    // must not probe `availability()` nor download the model with `create()`.
+    userSettingsMock.preferences = { optimizeForLowPerformanceDevice: true }
+    model.availability.mockResolvedValue('available')
+    model.create.mockResolvedValue({ detect: vi.fn() })
+
+    const { wrapper, errors } = await mountForm()
+    await flushRejections()
+
+    expect(model.availability).not.toHaveBeenCalled()
+    expect(model.create).not.toHaveBeenCalled()
+
+    // Typing must not trigger the download either.
+    await wrapper.find('.editor-content-stub').trigger('keyup')
+    await new Promise(resolve => setTimeout(resolve, 700))
+    await flushRejections()
+
+    expect(model.create).not.toHaveBeenCalled()
+    expect(unhandled).toEqual([])
     expect(errors).toEqual([])
     wrapper.unmount()
   })

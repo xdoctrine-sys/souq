@@ -124,10 +124,15 @@ export async function useTranslation(status: mastodon.v1.Status | mastodon.v1.St
         && supportedTranslationCodes.includes(status.language as any)
     }
     else {
-      shouldTranslate = shouldTranslate && (await (globalThis as any).Translator.availability({
+      // `availability()` may reject while the on-device model service is broken (or the
+      // language tag is invalid). A failed probe must only disable the translation for
+      // this status; it must never reject `useTranslation` and break the component that
+      // renders the status (the caller awaits this during setup).
+      const availability = await (globalThis as any).Translator.availability({
         sourceLanguage: status.language,
         targetLanguage: to,
-      })) !== 'unavailable'
+      }).catch(() => 'unavailable')
+      shouldTranslate = shouldTranslate && availability !== 'unavailable'
     }
   }
   const enabled = /*! !useRuntimeConfig().public.translateApi && */ shouldTranslate

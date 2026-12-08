@@ -76,6 +76,12 @@ export function mastoLogin(masto: ElkMasto, user: Pick<UserLogin, 'server' | 'to
       masto.streamingClient.value = createStreamingClient(newInstance.configuration.urls.streaming)
 
     instanceStorage.value[server] = newInstance
+  }).catch((error: unknown) => {
+    // This refetch is a background convenience that keeps the cached instance otherwise.
+    // A transient failure (offline, DNS error, 5xx) must be surfaced here rather than
+    // escaping as an unhandled rejection, which used to fail the whole test run and
+    // silently dropped the error in production.
+    console.warn(`Failed to refresh instance info for ${server}:`, error)
   })
 
   return instance
