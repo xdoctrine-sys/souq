@@ -87,7 +87,7 @@
   },
   "app_desc_short": "Спритний вебклієнт для Mastodon",
   "app_logo": "Лоґо Elk",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Опис",
     "remove_label": "Вилучити вкладення"
@@ -372,23 +372,23 @@
     "webmanifest": {
       "canary": {
         "description": "Спритний вебклієнт для Mastodon (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Спритний вебклієнт для Mastodon (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "Спритний вебклієнт для Mastodon (preview)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description": "Спритний вебклієнт для Mastodon",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

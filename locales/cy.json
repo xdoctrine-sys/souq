@@ -70,7 +70,7 @@
   },
   "app_desc_short": "Cleient gwe ystwyth ar gyfer Mastodon",
   "app_logo": "Logo Elk",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Disgrifiad",
     "remove_label": "Tunnu atodiad"
@@ -210,23 +210,23 @@
     "webmanifest": {
       "canary": {
         "description": "Cleient gwe ystwyth ar gyfer Mastodon (caneri)",
-        "name": "Elk (caneri)",
-        "short_name": "Elk (caneri)"
+        "name": "SUQ (caneri)",
+        "short_name": "SUQ (caneri)"
       },
       "dev": {
         "description": "Cleient gwe ystwyth ar gyfer Mastodon (datblygu)",
-        "name": "Elk (datblygu)",
-        "short_name": "Elk (datblygu)"
+        "name": "SUQ (datblygu)",
+        "short_name": "SUQ (datblygu)"
       },
       "preview": {
         "description": "Cleient gwe ystwyth ar gyfer Mastodon (rhagolwg)",
-        "name": "Elk (rhagolwg)",
-        "short_name": "Elk (rhadolwg)"
+        "name": "SUQ (rhagolwg)",
+        "short_name": "SUQ (rhadolwg)"
       },
       "release": {
         "description": "Cleient gwe ystwyth ar gyfer Mastodon",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

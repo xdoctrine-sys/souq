@@ -94,7 +94,7 @@
   },
   "app_desc_short": "Un client web agile per Mastodon",
   "app_logo": "Logo Elk",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Descrizione",
     "remove_label": "Rimuovi allegato"
@@ -391,23 +391,23 @@
     "webmanifest": {
       "canary": {
         "description": "Un client web agile per Mastodon (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Un client web agile per Mastodon (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "Un client web agile per Mastodon (anteprima)",
-        "name": "Elk (anteprima)",
-        "short_name": "Elk (anteprima)"
+        "name": "SUQ (anteprima)",
+        "short_name": "SUQ (anteprima)"
       },
       "release": {
         "description": "Un client web agile per Mastodon",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

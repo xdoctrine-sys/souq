@@ -77,7 +77,7 @@
   },
   "app_desc_short": "เว็บหน้าบ้านมาสโตดอนที่ปราดเปรียว",
   "app_logo": "โลโก้ Elk",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "อธิบาย",
     "remove_label": "เอาสิ่งแนบออก"
@@ -329,23 +329,23 @@
     "webmanifest": {
       "canary": {
         "description": "เว็บหน้าบ้านมาสโตดอนที่ปราดเปรียว (ทดสอบ)",
-        "name": "Elk (ทดสอบ)",
-        "short_name": "Elk (ทดสอบ)"
+        "name": "SUQ (ทดสอบ)",
+        "short_name": "SUQ (ทดสอบ)"
       },
       "dev": {
         "description": "เว็บหน้าบ้านมาสโตดอนที่ปราดเปรียว (นักพัฒนา)",
-        "name": "Elk (นักพัฒนา)",
-        "short_name": "Elk (นักพัฒนา)"
+        "name": "SUQ (นักพัฒนา)",
+        "short_name": "SUQ (นักพัฒนา)"
       },
       "preview": {
         "description": "เว็บหน้าบ้านมาสโตดอนที่ปราดเปรียว (ตัวอย่าง)",
-        "name": "Elk (ตัวอย่าง)",
-        "short_name": "Elk (ตัวอย่าง)"
+        "name": "SUQ (ตัวอย่าง)",
+        "short_name": "SUQ (ตัวอย่าง)"
       },
       "release": {
         "description": "เว็บหน้าบ้านมาสโตดอนที่ปราดเปรียว",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

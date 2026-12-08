@@ -85,7 +85,7 @@
   },
   "app_desc_short": "یک کارخواه وب چابک برای ماستودون",
   "app_logo": "لوگوی نرم‌افزار",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "توضیحات",
     "remove_label": "حذف پیوست"
@@ -341,13 +341,13 @@
     "webmanifest": {
       "canary": {
         "description": "یک مشتری وب سبک و پیشرفته مستودون (canary)",
-        "name": "Elk (پیش‌انتشار)",
-        "short_name": "Elk (پیش‌انتشار)"
+        "name": "SUQ (پیش‌انتشار)",
+        "short_name": "SUQ (پیش‌انتشار)"
       },
       "dev": {
         "description": "یک کارخواه سبک و پیشرفته ماستودون (پیش‌نمایش)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "یک کارخواه وب چابک برای ماستودون (پیش نمایش)",

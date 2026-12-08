@@ -86,7 +86,7 @@
   },
   "app_desc_short": "Ένας ελαφρώς προσαρμοσμένος πελάτης για το Mastodon",
   "app_logo": "Λογότυπο Elk",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Περιγραφή",
     "remove_label": "Αφαίρεση επισύναψης"
@@ -370,23 +370,23 @@
     "webmanifest": {
       "canary": {
         "description": "Ένας ελαφρώς προσαρμοσμένος πελάτης για το Mastodon (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Ένας ελαφρώς προσαρμοσμένος πελάτης για το Mastodon (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "Ένας ελαφρώς προσαρμοσμένος πελάτης για το Mastodon (preview)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description": "Ένας ελαφρώς προσαρμοσμένος πελάτης για το Mastodon",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

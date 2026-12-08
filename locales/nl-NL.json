@@ -89,7 +89,7 @@
   },
   "app_desc_short": "Een vlotte Mastodon web client",
   "app_logo": "Elk Logo",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Omschrijving",
     "remove_label": "Verwijder bijlage"
@@ -376,23 +376,23 @@
     "webmanifest": {
       "canary": {
         "description:": "Een vlotte Mastodon web client (canary versie)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description:": "Een vlotte Mastodon web client (dev versie)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description:": "Een vlotte Mastodon web client (preview versie)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description:": "Een vlotte Mastodon web client",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

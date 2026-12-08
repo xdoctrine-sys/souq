@@ -89,7 +89,7 @@
   },
   "app_desc_short": "Ketterä verkkosovellus Mastodonille",
   "app_logo": "Elk-logo",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Kuvaus",
     "remove_label": "Poista liite"
@@ -376,23 +376,23 @@
     "webmanifest": {
       "canary": {
         "description": "Ketterä verkkosovellus Mastodonille (canary-versio)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Ketterä verkkosovellus Mastodonille (kehitysversio)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "Ketterä verkkosovellus Mastodonille (esijulkaisu)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description": "Ketterä verkkosovellus Mastodonille",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

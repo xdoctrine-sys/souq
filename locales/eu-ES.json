@@ -94,7 +94,7 @@
   },
   "app_desc_short": "Mastodon web-bezero arin bat",
   "app_logo": "Elk-en logoa",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Deskribapena",
     "remove_label": "Kendu erantsitakoak"
@@ -391,23 +391,23 @@
     "webmanifest": {
       "canary": {
         "description": "Mastodon web-bezero arin bat (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Mastodon web-bezero arin bat (garapena)",
-        "name": "Elk (garapena)",
-        "short_name": "Elk (garapena)"
+        "name": "SUQ (garapena)",
+        "short_name": "SUQ (garapena)"
       },
       "preview": {
         "description": "Mastodon web-bezero arin bat (aurrebista)",
-        "name": "Elk (aurrebista)",
-        "short_name": "Elk (aurrebista)"
+        "name": "SUQ (aurrebista)",
+        "short_name": "SUQ (aurrebista)"
       },
       "release": {
         "description": "Mastodon web-bezero arin bat",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

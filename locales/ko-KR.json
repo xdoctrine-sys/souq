@@ -69,7 +69,7 @@
   },
   "app_desc_short": "민첩한 마스토돈 웹 클라이언트",
   "app_logo": "Elk 로고",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "설명",
     "remove_label": "첨부파일 삭제"
@@ -279,23 +279,23 @@
     "webmanifest": {
       "canary": {
         "description": "민첩한 마스토돈 웹 클라이언트(카나리)",
-        "name": "Elk (카나리)",
-        "short_name": "Elk (카나리)"
+        "name": "SUQ (카나리)",
+        "short_name": "SUQ (카나리)"
       },
       "dev": {
         "description": "민첩한 마스토돈 웹 클라이언트(개발)",
-        "name": "Elk (개발)",
-        "short_name": "Elk (개발)"
+        "name": "SUQ (개발)",
+        "short_name": "SUQ (개발)"
       },
       "preview": {
         "description": "민첩한 마스토돈 웹 클라이언트(미리보기)",
-        "name": "Elk (미리보기)",
-        "short_name": "Elk (미리보기)"
+        "name": "SUQ (미리보기)",
+        "short_name": "SUQ (미리보기)"
       },
       "release": {
         "description": "민첩한 마스토돈 웹 클라이언트",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },
