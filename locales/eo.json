@@ -94,7 +94,7 @@
   },
   "app_desc_short": "Rapidmova retpaĝa kliento por Mastodon",
   "app_logo": "Logotipo de Elk",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Priskribo",
     "remove_label": "Forigi kunsendaĵon"
@@ -404,23 +404,23 @@
     "webmanifest": {
       "canary": {
         "description": "Rapidmova retpaĝa kliento de Mastodon (testa versio)",
-        "name": "Elk (testa)",
-        "short_name": "Elk (testa)"
+        "name": "SUQ (testa)",
+        "short_name": "SUQ (testa)"
       },
       "dev": {
         "description": "Rapidmova retpaĝa kliento de Mastodon (programada versio)",
-        "name": "Elk (programada)",
-        "short_name": "Elk (programada)"
+        "name": "SUQ (programada)",
+        "short_name": "SUQ (programada)"
       },
       "preview": {
         "description": "Rapidmova retpaĝa kliento de Mastodon (antaŭvida versio)",
-        "name": "Elk (antaŭvida)",
-        "short_name": "Elk (antaŭvida)"
+        "name": "SUQ (antaŭvida)",
+        "short_name": "SUQ (antaŭvida)"
       },
       "release": {
         "description": "Rapidmova retpaĝa kliento de Mastodon",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

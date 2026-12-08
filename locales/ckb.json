@@ -78,7 +78,7 @@
   },
   "app_desc_short": "ڕاژەخوازێکی وێبی ماستۆدۆن",
   "app_logo": "Elk لۆگۆی",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "وەسف",
     "remove_label": "لابردنی لکێندراو"
@@ -334,23 +334,23 @@
     "webmanifest": {
       "canary": {
         "description": "ڕاژەخوازێکی  ماستۆدۆن (کاناری)",
-        "name": "Elk (کاناری)",
-        "short_name": "Elk (کاناری)"
+        "name": "SUQ (کاناری)",
+        "short_name": "SUQ (کاناری)"
       },
       "dev": {
         "description": "ڕاژەخوازێکی وێبی ماستۆدۆن (پەرەپێدەر)",
-        "name": "Elk (پەرەپێدەر)",
-        "short_name": "Elk (پەرەپێدەر)"
+        "name": "SUQ (پەرەپێدەر)",
+        "short_name": "SUQ (پەرەپێدەر)"
       },
       "preview": {
         "description": "ڕاژەخوازێکی وێبی ماستۆدۆن (پێش‌بینین)",
-        "name": "Elk (پێش‌بینین)",
-        "short_name": "Elk (پێش‌بینین)"
+        "name": "SUQ (پێش‌بینین)",
+        "short_name": "SUQ (پێش‌بینین)"
       },
       "release": {
         "description": "ڕاژەخوازێکی وێبی ماستۆدۆن",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

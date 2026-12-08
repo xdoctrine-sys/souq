@@ -94,7 +94,7 @@
   },
   "app_desc_short": "En smidig Mastodon-webbklient",
   "app_logo": "Elk-logga",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Beskrivning",
     "remove_label": "Ta bort bilaga"
@@ -391,23 +391,23 @@
     "webmanifest": {
       "canary": {
         "description": "En smidig Mastodon-webbklient (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "En smidig Mastodon-webbklient (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "En smidig Mastodon-webbklient (preview)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description": "En smidig Mastodon-webbklient",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

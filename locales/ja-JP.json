@@ -93,7 +93,7 @@
   },
   "app_desc_short": "軽快なMastodonウェブクライアント",
   "app_logo": "Elkのロゴ",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "説明文",
     "remove_label": "添付を削除"
@@ -389,23 +389,23 @@
     "webmanifest": {
       "canary": {
         "description": "軽快なMastodonウェブクライアント (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "軽快なMastodonウェブクライアント (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "軽快なMastodonウェブクライアント (preview)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description": "軽快なMastodonウェブクライアント",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

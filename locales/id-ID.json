@@ -94,7 +94,7 @@
   },
   "app_desc_short": "Klien web Mastodon yang gesit",
   "app_logo": "Logo Elk",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Deskripsi",
     "remove_label": "Hapus lampiran"
@@ -391,23 +391,23 @@
     "webmanifest": {
       "canary": {
         "description": "Klien web Mastodon yang gesit (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Klien web Mastodon yang gesit (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "Klien web Mastodon yang gesit (pratinjau)",
-        "name": "Elk (pratinjau)",
-        "short_name": "Elk (pratinjau)"
+        "name": "SUQ (pratinjau)",
+        "short_name": "SUQ (pratinjau)"
       },
       "release": {
         "description": "Klien web Mastodon yang gesit",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

@@ -94,7 +94,7 @@
   },
   "app_desc_short": "Egy fürge Mastodon kliens",
   "app_logo": "Elk Logó",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Leírás",
     "remove_label": "Melléklet eltávolítása"
@@ -393,23 +393,23 @@
     "webmanifest": {
       "canary": {
         "description": "Egy fürge Mastodon web kliens (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Egy fürge Mastodon web kliens (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "Egy fürge Mastodon web kliens (preview)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description": "Egy fürge Mastodon web kliens",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },

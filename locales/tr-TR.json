@@ -77,7 +77,7 @@
   },
   "app_desc_short": "Hızlı bir Mastodon web istemcisi",
   "app_logo": "Elk Logosu",
-  "app_name": "Elk",
+  "app_name": "SUQ",
   "attachment": {
     "edit_title": "Açıklama",
     "remove_label": "Eki kaldır"
@@ -317,23 +317,23 @@
     "webmanifest": {
       "canary": {
         "description": "Hızlı bir Mastodon web istemcisi (canary)",
-        "name": "Elk (canary)",
-        "short_name": "Elk (canary)"
+        "name": "SUQ (canary)",
+        "short_name": "SUQ (canary)"
       },
       "dev": {
         "description": "Hızlı bir Mastodon web istemcisi (dev)",
-        "name": "Elk (dev)",
-        "short_name": "Elk (dev)"
+        "name": "SUQ (dev)",
+        "short_name": "SUQ (dev)"
       },
       "preview": {
         "description": "Hızlı bir Mastodon web istemcisi (preview)",
-        "name": "Elk (preview)",
-        "short_name": "Elk (preview)"
+        "name": "SUQ (preview)",
+        "short_name": "SUQ (preview)"
       },
       "release": {
         "description": "Hızlı bir Mastodon web istemcisi",
-        "name": "Elk",
-        "short_name": "Elk"
+        "name": "SUQ",
+        "short_name": "SUQ"
       }
     }
   },
