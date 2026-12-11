@@ -675,6 +675,11 @@
       "text_placeholder": "صِف ما تبيعه",
       "title": "العنوان",
       "visibility": "الظهور"
+    },
+    "region": {
+      "later": "لاحقًا",
+      "title": "لدى SUQ خادم في {0}.",
+      "use": "استخدام خادم {0}"
     }
   },
   "state": {
