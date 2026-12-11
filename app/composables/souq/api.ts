@@ -33,28 +33,14 @@ function souqApi(client: mastodon.rest.Client): SouqRestApi {
   return (client.v1 as unknown as { souq: SouqRestApi }).souq
 }
 
-// One request per server and per page load: the taxonomy changes rarely and
-// the server answers it with an ETag anyway.
-const taxonomyRequests = new Map<string, Promise<SouqTaxonomy>>()
-const schemaRequests = new Map<string, Promise<SouqCategorySchema>>()
-
-function remember<T>(cache: Map<string, Promise<T>>, key: string, load: () => Promise<T>): Promise<T> {
-  let request = cache.get(key)
-  if (!request) {
-    request = load()
-    cache.set(key, request)
-    // A failure is not cached, so the next visit retries.
-    request.catch(() => cache.delete(key))
-  }
-  return request
+/** The whole taxonomy, from the network. Cached by `~/composables/souq/taxonomy-cache`. */
+export function fetchSouqTaxonomy(client: mastodon.rest.Client): Promise<SouqTaxonomy> {
+  return souqApi(client).taxonomy.fetch()
 }
 
-export function fetchSouqTaxonomy(client: mastodon.rest.Client, server: string): Promise<SouqTaxonomy> {
-  return remember(taxonomyRequests, server, () => souqApi(client).taxonomy.fetch())
-}
-
-export function fetchSouqSchema(client: mastodon.rest.Client, server: string, category: string): Promise<SouqCategorySchema> {
-  return remember(schemaRequests, `${server} ${category}`, () => souqApi(client).categories.$select(encodeURIComponent(category)).schema.fetch())
+/** The effective schema of a category, from the network. Cached by `~/composables/souq/taxonomy-cache`. */
+export function fetchSouqSchema(client: mastodon.rest.Client, category: string): Promise<SouqCategorySchema> {
+  return souqApi(client).categories.$select(encodeURIComponent(category)).schema.fetch()
 }
 
 export function souqListingsPaginator(client: mastodon.rest.Client, query: string): SouqStatusPaginator {
