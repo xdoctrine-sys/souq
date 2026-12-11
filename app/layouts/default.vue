@@ -46,6 +46,7 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
                   </div>
                   <UserDropdown xl:hidden />
                 </div>
+                <NavSideFooter hidden xl:flex />
               </div>
             </div>
           </slot>
