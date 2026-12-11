@@ -60,7 +60,10 @@ const stateLabel = computed(() => {
 
 // Attribute and option names come from the category schema; the codes are
 // shown until it arrives, or when the server cannot give it.
-const schema = useSouqListingSchema(() => listing.value?.attributes.length ? listing.value.category?.code : undefined)
+const schema = useSouqListingSchema(
+  () => listing.value?.attributes.length ? listing.value.category?.code : undefined,
+  () => listing.value?.taxonomyVersion,
+)
 const attributes = computed(() => {
   const byCode = new Map((schema.value?.attributes ?? []).map(attribute => [attribute.code, attribute]))
   const yesNo = { yes: t('souq.browse.filters.yes'), no: t('souq.browse.filters.no') }
