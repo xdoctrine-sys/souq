@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
 import type { SouqListing } from '~/types/souq'
+import { renewSouqListing } from '~/composables/souq/api'
 import { formatSouqAmount, souqAttributeDisplay, souqCategoryLabel, souqLocationLabel } from '~/composables/souq/listing'
 import { useSouqListingSchema } from '~/composables/souq/taxonomy'
 
@@ -10,16 +11,69 @@ import { useSouqListingSchema } from '~/composables/souq/taxonomy'
  * the title, the category and the location are plain text from the API and are
  * never interpreted as HTML.
  */
-const { status } = defineProps<{
+const { status, own = undefined } = defineProps<{
   status: mastodon.v1.Status | mastodon.v1.StatusEdit
+  /** Whether the reader owns the listing. Worked out from the signed-in account when left out. */
+  own?: boolean
 }>()
 
 const { t, locale } = useI18n()
+const { client } = useMasto()
 
-const listing = computed<SouqListing | undefined>(() => 'souqListing' in status ? status.souqListing ?? undefined : undefined)
+// The answer of a renewal replaces the listing of the status until the
+// status itself is refreshed.
+const renewed = shallowRef<SouqListing>()
+const listing = computed<SouqListing | undefined>(() => renewed.value ?? ('souqListing' in status ? status.souqListing ?? undefined : undefined))
 
-// `hidden` listings are not shown to a visitor at all.
-const visible = computed(() => !!listing.value && listing.value.state !== 'hidden')
+const isOwner = computed(() => own ?? (!!currentUser.value && status.account?.id === currentUser.value.account.id))
+
+// A `hidden` listing is shown to its seller only, with the reason.
+const visible = computed(() => !!listing.value && (listing.value.state !== 'hidden' || isOwner.value))
+
+const ownerNotice = computed(() => {
+  if (!isOwner.value)
+    return undefined
+  switch (listing.value?.state) {
+    case 'hidden': return t('souq.listing.owner.hidden')
+    case 'expired': return t('souq.listing.owner.expired')
+    default: return undefined
+  }
+})
+
+// Shown to the seller while the listing is on sale, so the date is no surprise.
+const expiresLabel = computed(() => {
+  const value = listing.value
+  if (!isOwner.value || !value?.expiresAt || (value.state !== 'active' && value.state !== 'reserved'))
+    return undefined
+  return t('souq.listing.owner.expires_on', [new Intl.DateTimeFormat(locale.value, { dateStyle: 'medium' }).format(new Date(value.expiresAt))])
+})
+
+const canRenew = computed(() => isOwner.value && listing.value?.state === 'expired')
+const renewing = ref(false)
+const renewFailed = ref(false)
+
+async function renew() {
+  if (!listing.value || renewing.value)
+    return
+  renewing.value = true
+  renewFailed.value = false
+  try {
+    const answer = await renewSouqListing(client.value, listing.value.id)
+    renewed.value = answer.souqListing ?? undefined
+    cacheStatus(answer, undefined, true)
+  }
+  catch {
+    renewFailed.value = true
+  }
+  finally {
+    renewing.value = false
+  }
+}
+
+// A refresh of the status (streaming update, reload) wins over the local answer.
+watch(() => 'souqListing' in status ? status.souqListing : undefined, () => {
+  renewed.value = undefined
+})
 
 const categoryLabel = computed(() => souqCategoryLabel(listing.value?.category, locale.value) ?? t('souq.listing.category_unknown'))
 const locationLabel = computed(() => listing.value?.location ? souqLocationLabel(listing.value.location, locale.value) : t('souq.listing.location_unknown'))
@@ -54,6 +108,7 @@ const stateLabel = computed(() => {
     case 'sold': return t('souq.listing.state.sold')
     case 'reserved': return t('souq.listing.state.reserved')
     case 'expired': return t('souq.listing.state.expired')
+    case 'hidden': return t('souq.listing.state.hidden')
     default: return undefined
   }
 })
@@ -102,6 +157,29 @@ const attributes = computed(() => {
         <span class="souq-listing-card-attribute-value">{{ attribute.value }}</span>
       </li>
     </ul>
+
+    <p v-if="expiresLabel" class="souq-listing-card-expires">
+      {{ expiresLabel }}
+    </p>
+
+    <div v-if="ownerNotice" class="souq-listing-card-owner" role="status">
+      <p class="souq-listing-card-owner-notice">
+        {{ ownerNotice }}
+      </p>
+      <button
+        v-if="canRenew"
+        type="button"
+        btn-solid text-sm px3 py1
+        :disabled="renewing"
+        data-testid="souq-listing-renew"
+        @click.stop.prevent="renew"
+      >
+        {{ renewing ? t('souq.listing.owner.renewing') : t('souq.listing.owner.renew') }}
+      </button>
+      <p v-if="renewFailed" class="souq-listing-card-owner-error" role="alert">
+        {{ t('souq.listing.owner.renew_failed') }}
+      </p>
+    </div>
   </div>
 </template>
 
@@ -150,6 +228,37 @@ const attributes = computed(() => {
 .souq-listing-card[data-state='reserved'] .souq-listing-card-state {
   color: #fff;
   background-color: var(--c-warning);
+}
+
+.souq-listing-card[data-state='hidden'] .souq-listing-card-state {
+  color: #fff;
+  background-color: var(--c-danger);
+}
+
+.souq-listing-card-expires {
+  font-size: 0.8125rem;
+  color: var(--c-text-secondary);
+}
+
+.souq-listing-card-owner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.25rem;
+  padding-block-start: 0.5rem;
+  border-block-start: 1px solid var(--c-border);
+  font-size: 0.875rem;
+}
+
+.souq-listing-card-owner-notice {
+  flex: 1 1 12rem;
+  color: var(--c-text-secondary);
+}
+
+.souq-listing-card-owner-error {
+  flex-basis: 100%;
+  color: var(--c-danger);
 }
 
 .souq-listing-card-meta {

@@ -67,9 +67,9 @@ function makeStatus(listing?: SouqListing | null): mastodon.v1.Status {
   return status as unknown as mastodon.v1.Status
 }
 
-function mountCard(status: mastodon.v1.Status, locale: SouqLocale = 'en-US') {
+function mountCard(status: mastodon.v1.Status, locale: SouqLocale = 'en-US', own?: boolean) {
   return mount(SouqListingCard, {
-    props: { status },
+    props: { status, own },
     global: { plugins: [makeI18n(locale)] },
   })
 }
@@ -86,9 +86,44 @@ describe('souq listing card visibility', () => {
     expect(mountCard(makeStatus(null)).find('.souq-listing-card').exists()).toBe(false)
   })
 
-  it('never shows a hidden listing', () => {
+  it('never shows a hidden listing to a visitor', () => {
     const wrapper = mountCard(makeStatus(makeListing({ state: 'hidden' })))
     expect(wrapper.find('.souq-listing-card').exists()).toBe(false)
+  })
+})
+
+describe('souq listing card for its seller', () => {
+  it('shows a hidden listing with the reason, and no way to renew it', () => {
+    const wrapper = mountCard(makeStatus(makeListing({ state: 'hidden' })), 'en-US', true)
+    expect(wrapper.attributes('data-state')).toBe('hidden')
+    expect(wrapper.find('.souq-listing-card-state').text()).toBe('Hidden by moderation')
+    expect(wrapper.find('.souq-listing-card-owner-notice').text()).toBe('A moderator has hidden this listing. Only you can see it.')
+    expect(wrapper.find('[data-testid="souq-listing-renew"]').exists()).toBe(false)
+  })
+
+  it('explains an expired listing and offers to renew it', () => {
+    const wrapper = mountCard(makeStatus(makeListing({ state: 'expired' })), 'en-US', true)
+    expect(wrapper.find('.souq-listing-card-owner-notice').text()).toContain('has expired')
+    expect(wrapper.find('[data-testid="souq-listing-renew"]').text()).toBe('Renew')
+  })
+
+  it('tells until when a listing on sale stays visible', () => {
+    const wrapper = mountCard(makeStatus(makeListing({ expiresAt: '2027-02-09T12:00:00Z' })), 'en-US', true)
+    expect(wrapper.find('.souq-listing-card-expires').text()).toBe('On sale until Feb 9, 2027')
+    expect(wrapper.find('.souq-listing-card-owner').exists()).toBe(false)
+  })
+
+  it('shows none of this to a visitor', () => {
+    const wrapper = mountCard(makeStatus(makeListing({ state: 'expired', expiresAt: '2026-01-01T00:00:00Z' })))
+    expect(wrapper.find('.souq-listing-card-state').text()).toBe('Expired')
+    expect(wrapper.find('.souq-listing-card-owner').exists()).toBe(false)
+    expect(wrapper.find('.souq-listing-card-expires').exists()).toBe(false)
+  })
+
+  it('renders the arabic notice and button', () => {
+    const wrapper = mountCard(makeStatus(makeListing({ state: 'expired' })), 'ar-EG', true)
+    expect(wrapper.find('[data-testid="souq-listing-renew"]').text()).toBe('تجديد')
+    expect(wrapper.find('.souq-listing-card-state').text()).toBe('منتهي')
   })
 })
 
