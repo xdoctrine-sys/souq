@@ -57,6 +57,7 @@ const exploreLink = computed(() => {
 
     <div class="spacer" shrink hidden sm:block />
     <NavSideItem :text="$t('action.compose')" to="/compose" icon="i-ri:quill-pen-line" user-only :command="command" />
+    <NavSideItem :text="$t('souq.publish.action')" to="/listings/new" icon="i-ri:price-tag-3-line" user-only :command="command" />
     <NavSideItem :text="$t('nav.scheduled_posts')" to="/scheduled-posts" icon="i-ri:calendar-schedule-line" user-only :command="command" />
 
     <div class="spacer" shrink hidden sm:block />

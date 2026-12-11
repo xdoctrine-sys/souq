@@ -28,9 +28,12 @@ function description(market: { descriptionEn: string | null, descriptionAr: stri
       </MainTitle>
     </template>
 
-    <p px4 py3 text-secondary border="b base">
-      {{ t('souq.browse.markets_description') }}
-    </p>
+    <div flex="~ gap2 wrap" items-center justify-between px4 py3 border="b base">
+      <p text-secondary>
+        {{ t('souq.browse.markets_description') }}
+      </p>
+      <SouqPublishButton />
+    </div>
     <p v-if="error" p5 text-secondary text-center>
       {{ t('souq.browse.load_error') }}
     </p>
