@@ -561,6 +561,39 @@
     "title": "شارك مع SUQ"
   },
   "souq": {
+    "browse": {
+      "categories": "الفئات",
+      "category_not_found": "هذه الفئة غير موجودة أو لم تعد نشطة.",
+      "discussions_hint": "منشورات من هذا الخادم تستخدم وسوم هذه الفئات، بدون إعلان.",
+      "discussions_unavailable": "النقاشات غير متاحة على هذا الخادم.",
+      "filters": {
+        "any": "الكل",
+        "apply": "تطبيق",
+        "attributes_hint": "افتح فئة لتصفية النتائج حسب خصائصها.",
+        "location": "الموقع",
+        "max": "الأعلى",
+        "min": "الأدنى",
+        "no": "لا",
+        "price": "السعر",
+        "reset": "إعادة تعيين",
+        "schema_unavailable": "مرشحات هذه الفئة غير متاحة مؤقتا.",
+        "sort": "ترتيب حسب",
+        "sort_newest": "الأحدث",
+        "sort_price_asc": "السعر: من الأقل إلى الأعلى",
+        "sort_price_desc": "السعر: من الأعلى إلى الأقل",
+        "title": "المرشحات",
+        "yes": "نعم"
+      },
+      "load_error": "تعذر تحميل السوق.",
+      "market_not_found": "هذا السوق غير موجود أو لم يعد نشطا.",
+      "markets": "الأسواق",
+      "markets_description": "تصفح الإعلانات والنقاشات حسب السوق.",
+      "markets_empty": "لا توجد أسواق بعد.",
+      "no_discussions": "لا توجد نقاشات بعد",
+      "no_listings": "لا توجد إعلانات تطابق هذه المرشحات",
+      "tab_discussions": "النقاشات",
+      "tab_listings": "الإعلانات"
+    },
     "listing": {
       "category_unknown": "غير مصنف",
       "location_unknown": "موقع غير معروف",

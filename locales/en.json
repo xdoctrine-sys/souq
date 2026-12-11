@@ -647,6 +647,39 @@
     "title": "Share with SUQ"
   },
   "souq": {
+    "browse": {
+      "categories": "Categories",
+      "category_not_found": "This category does not exist or is no longer active.",
+      "discussions_hint": "Posts from this server that use the hashtags of these categories, without a listing.",
+      "discussions_unavailable": "Discussions are not available on this server.",
+      "filters": {
+        "any": "Any",
+        "apply": "Apply",
+        "attributes_hint": "Open a category to filter by its attributes.",
+        "location": "Location",
+        "max": "Max",
+        "min": "Min",
+        "no": "No",
+        "price": "Price",
+        "reset": "Reset",
+        "schema_unavailable": "The filters of this category are temporarily unavailable.",
+        "sort": "Sort by",
+        "sort_newest": "Newest",
+        "sort_price_asc": "Price: low to high",
+        "sort_price_desc": "Price: high to low",
+        "title": "Filters",
+        "yes": "Yes"
+      },
+      "load_error": "The marketplace could not be loaded.",
+      "market_not_found": "This market does not exist or is no longer active.",
+      "markets": "Markets",
+      "markets_description": "Browse listings and discussions by market.",
+      "markets_empty": "No market yet.",
+      "no_discussions": "No discussions yet",
+      "no_listings": "No listings match these filters",
+      "tab_discussions": "Discussions",
+      "tab_listings": "Listings"
+    },
     "listing": {
       "category_unknown": "Uncategorized",
       "location_unknown": "Unknown location",
