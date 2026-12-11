@@ -761,6 +761,11 @@
       "text_placeholder": "Describe what you are selling",
       "title": "Title",
       "visibility": "Visibility"
+    },
+    "region": {
+      "later": "Later",
+      "title": "SUQ has a server in {0}.",
+      "use": "Use the {0} server"
     }
   },
   "state": {
