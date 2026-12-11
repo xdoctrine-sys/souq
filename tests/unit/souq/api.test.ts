@@ -1,7 +1,7 @@
 import type { SouqStatusPaginator } from '../../../app/composables/souq/api'
 import { createRestAPIClient } from 'masto'
 import { describe, expect, it, vi } from 'vitest'
-import { createSouqListing, souqPaginatorWithNotFound } from '../../../app/composables/souq/api'
+import { createSouqListing, renewSouqListing, souqAccountListingsPaginator, souqPaginatorWithNotFound } from '../../../app/composables/souq/api'
 import { souqServerFieldErrors } from '../../../app/composables/souq/publish'
 
 function paginatorOf(pages: unknown[][], failure?: unknown): SouqStatusPaginator {
@@ -84,6 +84,41 @@ describe('souq listing creation through masto', () => {
       'listing.price': ['is required'],
       'listing.attributes.mileage_km': ['is out of bounds'],
     })
+    vi.unstubAllGlobals()
+  })
+})
+
+describe('souq seller listings and renewal through masto', () => {
+  function client(response: Response) {
+    const fetch = vi.fn(async (_request: Request) => response)
+    vi.stubGlobal('fetch', fetch)
+    return { fetch, client: createRestAPIClient({ url: 'https://souq.test', accessToken: 'token' }) }
+  }
+
+  function json(body: unknown) {
+    return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } })
+  }
+
+  it('asks for the seller listings in the chosen states', async () => {
+    const { fetch, client: rest } = client(json([{ id: '1', souq_listing: { id: '9', state: 'expired' } }]))
+    const page = await souqAccountListingsPaginator(rest, '42', ['expired', 'hidden'])
+
+    const url = new URL(fetch.mock.calls[0]![0].url)
+    expect(fetch.mock.calls[0]![0].method).toBe('GET')
+    expect(url.pathname).toBe('/api/v1/souq/accounts/42/listings')
+    expect(url.searchParams.getAll('state[]')).toEqual(['expired', 'hidden'])
+    expect(page).toHaveLength(1)
+    vi.unstubAllGlobals()
+  })
+
+  it('renews a listing with a POST and gives back the refreshed status', async () => {
+    const { fetch, client: rest } = client(json({ id: '1', souq_listing: { id: '9', state: 'active', expires_at: '2027-02-09T12:00:00Z' } }))
+    const status = await renewSouqListing(rest, '9')
+
+    const request = fetch.mock.calls[0]![0]
+    expect(request.method).toBe('POST')
+    expect(new URL(request.url).pathname).toBe('/api/v1/souq/listings/9/renew')
+    expect((status as unknown as { souqListing: { expiresAt: string } }).souqListing.expiresAt).toBe('2027-02-09T12:00:00Z')
     vi.unstubAllGlobals()
   })
 })

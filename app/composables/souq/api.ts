@@ -26,7 +26,9 @@ interface SouqRestApi {
   listings: {
     list: (query: string) => SouqStatusPaginator
     create: (body: SouqListingRequest) => Promise<mastodon.v1.Status>
+    $select: (id: string) => { renew: { create: () => Promise<mastodon.v1.Status> } }
   }
+  accounts: { $select: (id: string) => { listings: { list: (query: string) => SouqStatusPaginator } } }
 }
 
 function souqApi(client: mastodon.rest.Client): SouqRestApi {
@@ -55,6 +57,27 @@ export function souqListingsPaginator(client: mastodon.rest.Client, query: strin
  */
 export function createSouqListing(client: mastodon.rest.Client, body: SouqListingRequest): Promise<mastodon.v1.Status> {
   return souqApi(client).listings.create(body)
+}
+
+/** The states a seller reads in their own listings; `expired` and `hidden` are theirs alone. */
+export const SOUQ_OWNER_STATES = ['active', 'reserved', 'sold', 'expired', 'hidden'] as const
+export type SouqOwnerState = typeof SOUQ_OWNER_STATES[number]
+
+/**
+ * The listings of one seller, newest first. The seller asks for any of their
+ * own states; the server refuses `expired` and `hidden` to anybody else.
+ */
+export function souqAccountListingsPaginator(client: mastodon.rest.Client, accountId: string, states: readonly SouqOwnerState[]): SouqStatusPaginator {
+  const query = states.map(state => `state[]=${encodeURIComponent(state)}`).join('&')
+  return souqApi(client).accounts.$select(encodeURIComponent(accountId)).listings.list(query)
+}
+
+/**
+ * Puts a listing back on sale for a full period (owner only). Answers the full
+ * status with the refreshed `souq_listing`.
+ */
+export function renewSouqListing(client: mastodon.rest.Client, listingId: string): Promise<mastodon.v1.Status> {
+  return souqApi(client).listings.$select(encodeURIComponent(listingId)).renew.create()
 }
 
 /** Discussions (T16): posts with a category hashtag and no listing, local by default. */

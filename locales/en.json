@@ -683,6 +683,14 @@
     "listing": {
       "category_unknown": "Uncategorized",
       "location_unknown": "Unknown location",
+      "owner": {
+        "expired": "This listing has expired. Buyers no longer find it in search.",
+        "expires_on": "On sale until {0}",
+        "hidden": "A moderator has hidden this listing. Only you can see it.",
+        "renew": "Renew",
+        "renew_failed": "The listing could not be renewed.",
+        "renewing": "Renewing…"
+      },
       "price": {
         "free": "Free",
         "negotiable": "Negotiable",
@@ -697,9 +705,19 @@
       },
       "state": {
         "expired": "Expired",
+        "hidden": "Hidden by moderation",
         "reserved": "Reserved",
         "sold": "Sold"
       }
+    },
+    "mine": {
+      "all": "All",
+      "empty": "No listings here",
+      "expired": "Expired",
+      "hidden": "Hidden",
+      "on_sale": "On sale",
+      "sold": "Sold",
+      "title": "My listings"
     },
     "publish": {
       "action": "Publish a listing",
