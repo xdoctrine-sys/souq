@@ -36,10 +36,14 @@ export interface SouqListingLocation {
   nameAr: string
 }
 
-/** A listing attribute, shown as a neutral `{ code, value }` pair (labels land in T4/T6). */
+/**
+ * A listing attribute as `{ code, value }`. The value has the JSON type of the
+ * attribute: a number, a boolean, a string (decimal, date, text, option code)
+ * or a list of option codes. Labels come from the category schema.
+ */
 export interface SouqListingAttribute {
   code: string
-  value: string
+  value: string | number | boolean | string[] | null
 }
 
 export type SouqListingState = 'active' | 'reserved' | 'sold' | 'expired' | 'hidden'

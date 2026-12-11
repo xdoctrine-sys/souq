@@ -37,13 +37,15 @@ export interface SouqListingDraft {
   attributes: Record<string, SouqAttributeDraftValue>
   text: string
   visibility: SouqListingVisibility
+  /** Ids of the photos already uploaded through `/api/v1/media`, in display order. */
+  mediaIds: string[]
 }
 
 /** Field errors keyed by the request field names (`listing.price`, `listing.attributes.year`, ...). */
 export type SouqFieldErrors = Record<string, string[]>
 
 export interface SouqListingRequest {
-  status: { status: string, visibility: SouqListingVisibility }
+  status: { status: string, visibility: SouqListingVisibility, media_ids?: string[] }
   listing: {
     category: string
     title: string
@@ -74,6 +76,7 @@ export function emptySouqListingDraft(category = ''): SouqListingDraft {
     attributes: {},
     text: '',
     visibility: 'public',
+    mediaIds: [],
   }
 }
 
@@ -274,7 +277,11 @@ export function buildSouqListingRequest(draft: SouqListingDraft, attributes: Sou
   }
 
   return {
-    status: { status: draft.text.trim(), visibility: draft.visibility },
+    status: {
+      status: draft.text.trim(),
+      visibility: draft.visibility,
+      ...(draft.mediaIds.length ? { media_ids: [...draft.mediaIds] } : {}),
+    },
     listing: {
       category: draft.category,
       title: draft.title.trim(),
@@ -333,6 +340,7 @@ export function souqListingFields(attributes: SouqSchemaAttribute[]): string[] {
     'listing.attributes',
     'status.status',
     'status.visibility',
+    'status.media_ids',
     ...attributes.map(attribute => souqAttributeField(attribute.code)),
   ]
 }

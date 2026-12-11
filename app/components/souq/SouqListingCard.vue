@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
 import type { SouqListing } from '~/types/souq'
-import { formatSouqAmount, souqCategoryLabel, souqLocationLabel } from '~/composables/souq/listing'
+import { formatSouqAmount, souqAttributeDisplay, souqCategoryLabel, souqLocationLabel } from '~/composables/souq/listing'
+import { useSouqListingSchema } from '~/composables/souq/taxonomy'
 
 /**
  * SOUQ listing attached to a status, rendered inside the status body (timeline
@@ -57,7 +58,17 @@ const stateLabel = computed(() => {
   }
 })
 
-const attributes = computed(() => listing.value?.attributes ?? [])
+// Attribute and option names come from the category schema; the codes are
+// shown until it arrives, or when the server cannot give it.
+const schema = useSouqListingSchema(() => listing.value?.attributes.length ? listing.value.category?.code : undefined)
+const attributes = computed(() => {
+  const byCode = new Map((schema.value?.attributes ?? []).map(attribute => [attribute.code, attribute]))
+  const yesNo = { yes: t('souq.browse.filters.yes'), no: t('souq.browse.filters.no') }
+  return (listing.value?.attributes ?? []).map(entry => ({
+    code: entry.code,
+    ...souqAttributeDisplay(entry, byCode.get(entry.code), locale.value, yesNo),
+  }))
+})
 </script>
 
 <template>
@@ -84,7 +95,7 @@ const attributes = computed(() => listing.value?.attributes ?? [])
 
     <ul v-if="attributes.length" class="souq-listing-card-attributes">
       <li v-for="attribute in attributes" :key="attribute.code" class="souq-listing-card-attribute">
-        <span class="souq-listing-card-attribute-code">{{ attribute.code }}</span>
+        <span class="souq-listing-card-attribute-code">{{ attribute.label }}</span>
         <span class="souq-listing-card-attribute-value">{{ attribute.value }}</span>
       </li>
     </ul>
