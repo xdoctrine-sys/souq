@@ -48,6 +48,7 @@ const profileLink = computed(() => {
 
     <div class="spacer" shrink xl:hidden role="separator" aria-hidden="true" />
     <NavSideItem :text="$t('nav.home')" to="/home" icon="i-ri:home-5-line" user-only :command="command" />
+    <NavSideItem :text="$t('souq.stories.title')" to="/stories" icon="i-ri:slideshow-3-line" :command="command" />
     <NavSideItem :text="$t('nav.explore')" :to="exploreLink" icon="i-ri:compass-3-line" :command="command" />
 
     <div class="spacer" shrink hidden sm:block role="separator" aria-hidden="true" />
