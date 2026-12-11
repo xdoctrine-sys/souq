@@ -50,6 +50,13 @@ const path = ref<SouqCategoryNode[]>([])
 const errors = ref<SouqFieldErrors>({})
 const generalErrors = ref<string[]>([])
 const submitting = ref(false)
+const photos = ref<mastodon.v1.MediaAttachment[]>([])
+const uploadingPhotos = ref(false)
+
+watch(photos, (value) => {
+  draft.value.mediaIds = value.map(photo => photo.id)
+  clearError('status.media_ids')
+})
 
 watch(
   () => [categories, initialCategory] as const,
@@ -269,6 +276,9 @@ async function submit() {
       </p>
     </label>
 
+    <!-- Photos -->
+    <SouqListingPhotos v-model="photos" v-model:busy="uploadingPhotos" :errors="fieldErrors('status.media_ids')" />
+
     <!-- Price -->
     <fieldset flex="~ col gap2">
       <legend text-sm font-bold mb1>
@@ -461,7 +471,7 @@ async function submit() {
     </label>
 
     <div flex justify-end>
-      <button type="submit" btn-solid :disabled="submitting" data-testid="souq-publish-submit">
+      <button type="submit" btn-solid :disabled="submitting || uploadingPhotos" data-testid="souq-publish-submit">
         {{ submitting ? t('state.publishing') : t('souq.publish.submit') }}
       </button>
     </div>

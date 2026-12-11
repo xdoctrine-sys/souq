@@ -737,6 +737,14 @@
         "week": "Per week",
         "year": "Per year"
       },
+      "photos": "Photos",
+      "photos_add": "Add",
+      "photos_failed": "Upload failed.",
+      "photos_hint": "The first photo is shown first. Images only.",
+      "photos_limit": "You can add up to {0} photos.",
+      "photos_not_image": "This file is not an image.",
+      "photos_remove": "Remove this photo",
+      "photos_uploading": "Uploading…",
       "price": "Price",
       "price_mode": "Price type",
       "price_modes": {

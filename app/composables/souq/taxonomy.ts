@@ -82,3 +82,34 @@ export function useSouqSchema(category: () => string | undefined) {
 export function souqBrowsePath(path: string): string {
   return isHydrated.value && currentServer.value ? `/${currentServer.value}${path}` : path
 }
+
+/**
+ * The schema of a listing's category, for the labels of its card. Many cards
+ * share a category, and `fetchSouqSchema` keeps one request per server and
+ * category. Without a masto client (tests) or when the server cannot give the
+ * schema, it stays `null` and the card falls back to the codes.
+ */
+export function useSouqListingSchema(category: () => string | undefined) {
+  const masto = tryUseNuxtApp()?.$masto as ReturnType<typeof useMasto> | undefined
+  const schema = shallowRef<SouqCategorySchema | null>(null)
+
+  watch(
+    () => [isHydrated.value, currentServer.value, category()] as const,
+    async ([hydrated, server, code]) => {
+      schema.value = null
+      if (!hydrated || !code || !server || !masto?.client?.value)
+        return
+      try {
+        const result = await fetchSouqSchema(masto.client.value, server, code)
+        if (code === category())
+          schema.value = result
+      }
+      catch {
+        // Labels are a nicety: the card keeps the codes.
+      }
+    },
+    { immediate: true },
+  )
+
+  return schema
+}

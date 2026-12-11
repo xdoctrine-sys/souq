@@ -163,6 +163,10 @@ describe('souq publish: request body', () => {
     })
   })
 
+  it('sends the uploaded photos as status media ids', () => {
+    expect(buildSouqListingRequest(draft({ mediaIds: ['11', '12'] }), schema).status).toEqual({ status: '', visibility: 'public', media_ids: ['11', '12'] })
+  })
+
   it('sends no price, currency or period without a priced mode, and no empty value', () => {
     const body = buildSouqListingRequest(draft({ priceMode: 'free', price: '10', currency: 'QAR', pricePeriod: 'month', attributes: { brand: '', features: [] } }), schema)
     expect(body.listing).toEqual({ category: 'cars', title: 'Land Cruiser 2019', price_mode: 'free', attributes: [] })

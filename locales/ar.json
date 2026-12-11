@@ -651,6 +651,14 @@
         "week": "أسبوعيًا",
         "year": "سنويًا"
       },
+      "photos": "الصور",
+      "photos_add": "إضافة",
+      "photos_failed": "تعذّر رفع الصورة.",
+      "photos_hint": "تظهر الصورة الأولى أولًا. الصور فقط.",
+      "photos_limit": "يمكنك إضافة {0} صور كحد أقصى.",
+      "photos_not_image": "هذا الملف ليس صورة.",
+      "photos_remove": "إزالة هذه الصورة",
+      "photos_uploading": "جارٍ الرفع…",
       "price": "السعر",
       "price_mode": "نوع السعر",
       "price_modes": {
