@@ -21,11 +21,11 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
       <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-1/4 zen-hide" hidden sm:flex justify-end xl:me-4 relative>
         <div sticky top-0 w-20 xl:w-100 h-100dvh flex="~ col" lt-xl-items-center>
           <slot name="left">
-            <div flex="~ col" overflow-y-auto justify-between h-full max-w-full overflow-x-hidden>
+            <div flex="~ col" overflow-y-auto scrollbar-hide justify-between h-full max-w-full overflow-x-hidden>
               <NavTitle />
               <NavSide command />
               <div flex-auto />
-              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base>
+              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base xl:border="t base">
                 <div hidden xl:block>
                   <UserSignInEntry v-if="!currentUser" />
                 </div>
