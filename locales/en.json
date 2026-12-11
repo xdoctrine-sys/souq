@@ -784,6 +784,9 @@
       "later": "Later",
       "title": "SUQ has a server in {0}.",
       "use": "Use the {0} server"
+    },
+    "stories": {
+      "title": "Stories"
     }
   },
   "state": {
