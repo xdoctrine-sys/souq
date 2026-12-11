@@ -700,6 +700,59 @@
         "reserved": "Reserved",
         "sold": "Sold"
       }
+    },
+    "publish": {
+      "action": "Publish a listing",
+      "amount": "Amount",
+      "category": "Category",
+      "category_choose": "Choose a category",
+      "category_level": "Category, level {0}",
+      "category_not_listable": "Choose a more specific category to publish here.",
+      "category_refine": "Choose a subcategory",
+      "choose": "Choose",
+      "currency": "Currency",
+      "currency_default": "Default",
+      "details": "Details",
+      "errors": {
+        "currency": "This currency is not accepted on this server.",
+        "date": "Enter a valid date.",
+        "inactive": "This choice is no longer available.",
+        "integer": "Enter a whole number.",
+        "invalid": "This value is not valid.",
+        "not_listable": "Choose a more specific category.",
+        "number": "Enter a number.",
+        "out_of_bounds": "This value is out of range.",
+        "required": "This field is required.",
+        "too_long": "This text is too long."
+      },
+      "failed": "The listing could not be published.",
+      "location": "Location",
+      "location_none": "No location",
+      "page_title": "Publish a listing",
+      "period": "Period",
+      "periods": {
+        "day": "Per day",
+        "month": "Per month",
+        "once": "One-time",
+        "week": "Per week",
+        "year": "Per year"
+      },
+      "price": "Price",
+      "price_mode": "Price type",
+      "price_modes": {
+        "fixed": "Fixed price",
+        "free": "Free",
+        "negotiable": "Negotiable",
+        "none": "No price",
+        "on_request": "Price on request"
+      },
+      "schema_unavailable": "The details of this category are temporarily unavailable. You can still publish.",
+      "submit": "Publish",
+      "text": "Description",
+      "text_hint": "Posted as a regular post, with the hashtag of the category added.",
+      "text_placeholder": "Describe what you are selling",
+      "title": "Title",
+      "visibility": "Visibility"
     }
   },
   "state": {

@@ -51,6 +51,9 @@ const tabs = computed<CommonRouteTabOption[]>(() => [
       {{ t('souq.browse.market_not_found') }}
     </p>
     <template v-else>
+      <div flex justify-end px4 pt3>
+        <SouqPublishButton />
+      </div>
       <SouqCategoryChips :categories="market.categories" :title="t('souq.browse.categories')" />
       <NuxtPage />
     </template>

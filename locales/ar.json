@@ -614,6 +614,59 @@
         "reserved": "محجوز",
         "sold": "مباع"
       }
+    },
+    "publish": {
+      "action": "نشر إعلان",
+      "amount": "المبلغ",
+      "category": "الفئة",
+      "category_choose": "اختر فئة",
+      "category_level": "الفئة، المستوى {0}",
+      "category_not_listable": "اختر فئة أدق للنشر فيها.",
+      "category_refine": "اختر فئة فرعية",
+      "choose": "اختر",
+      "currency": "العملة",
+      "currency_default": "الافتراضية",
+      "details": "التفاصيل",
+      "errors": {
+        "currency": "هذه العملة غير مقبولة على هذا الخادم.",
+        "date": "أدخل تاريخًا صحيحًا.",
+        "inactive": "هذا الاختيار لم يعد متاحًا.",
+        "integer": "أدخل عددًا صحيحًا.",
+        "invalid": "هذه القيمة غير صالحة.",
+        "not_listable": "اختر فئة أدق.",
+        "number": "أدخل رقمًا.",
+        "out_of_bounds": "هذه القيمة خارج النطاق المسموح.",
+        "required": "هذا الحقل مطلوب.",
+        "too_long": "هذا النص طويل جدًا."
+      },
+      "failed": "تعذّر نشر الإعلان.",
+      "location": "الموقع",
+      "location_none": "بدون موقع",
+      "page_title": "نشر إعلان",
+      "period": "المدة",
+      "periods": {
+        "day": "يوميًا",
+        "month": "شهريًا",
+        "once": "مرة واحدة",
+        "week": "أسبوعيًا",
+        "year": "سنويًا"
+      },
+      "price": "السعر",
+      "price_mode": "نوع السعر",
+      "price_modes": {
+        "fixed": "سعر ثابت",
+        "free": "مجاني",
+        "negotiable": "قابل للتفاوض",
+        "none": "بدون سعر",
+        "on_request": "السعر عند الطلب"
+      },
+      "schema_unavailable": "تفاصيل هذه الفئة غير متاحة مؤقتًا. يمكنك النشر رغم ذلك.",
+      "submit": "نشر",
+      "text": "الوصف",
+      "text_hint": "يُنشر كمنشور عادي مع إضافة وسم الفئة.",
+      "text_placeholder": "صِف ما تبيعه",
+      "title": "العنوان",
+      "visibility": "الظهور"
     }
   },
   "state": {

@@ -1,4 +1,5 @@
 import type { mastodon } from 'masto'
+import type { SouqListingRequest } from '~/composables/souq/publish'
 import type { SouqCategorySchema, SouqTaxonomy } from '~/types/souq'
 
 /*
@@ -22,7 +23,10 @@ interface SouqRestApi {
   taxonomy: { fetch: () => Promise<SouqTaxonomy> }
   categories: { $select: (code: string) => SouqFeedApi & { schema: { fetch: () => Promise<SouqCategorySchema> } } }
   markets: { $select: (code: string) => SouqFeedApi }
-  listings: { list: (query: string) => SouqStatusPaginator }
+  listings: {
+    list: (query: string) => SouqStatusPaginator
+    create: (body: SouqListingRequest) => Promise<mastodon.v1.Status>
+  }
 }
 
 function souqApi(client: mastodon.rest.Client): SouqRestApi {
@@ -55,6 +59,16 @@ export function fetchSouqSchema(client: mastodon.rest.Client, server: string, ca
 
 export function souqListingsPaginator(client: mastodon.rest.Client, query: string): SouqStatusPaginator {
   return souqApi(client).listings.list(query)
+}
+
+/**
+ * Publishes a listing (T15): one request creates the status and its listing,
+ * and answers the full status with `souq_listing`. masto snake_cases the keys
+ * of the body; they already are, and the attribute codes are values of the
+ * `{ code, value }` list, so they reach the server unchanged.
+ */
+export function createSouqListing(client: mastodon.rest.Client, body: SouqListingRequest): Promise<mastodon.v1.Status> {
+  return souqApi(client).listings.create(body)
 }
 
 /** Discussions (T16): posts with a category hashtag and no listing, local by default. */

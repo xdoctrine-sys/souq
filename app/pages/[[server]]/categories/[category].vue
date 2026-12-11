@@ -50,15 +50,18 @@ const tabs = computed<CommonRouteTabOption[]>(() => [
       {{ t('souq.browse.category_not_found') }}
     </p>
     <template v-else>
-      <nav v-if="found.ancestors.length" px4 pt3 text-sm text-secondary data-testid="souq-breadcrumb">
-        <template v-for="ancestor in found.ancestors" :key="ancestor.code">
-          <NuxtLink :to="souqBrowsePath(`/categories/${encodeURIComponent(ancestor.code)}`)" hover:underline>
-            {{ souqDisplayName(ancestor, locale) }}
-          </NuxtLink>
-          <span mx1 aria-hidden="true">/</span>
-        </template>
-        <span>{{ name }}</span>
-      </nav>
+      <div flex="~ gap2 wrap" items-center justify-between px4 pt3>
+        <nav text-sm text-secondary data-testid="souq-breadcrumb">
+          <template v-for="ancestor in found.ancestors" :key="ancestor.code">
+            <NuxtLink :to="souqBrowsePath(`/categories/${encodeURIComponent(ancestor.code)}`)" hover:underline>
+              {{ souqDisplayName(ancestor, locale) }}
+            </NuxtLink>
+            <span mx1 aria-hidden="true">/</span>
+          </template>
+          <span>{{ name }}</span>
+        </nav>
+        <SouqPublishButton :category="code" />
+      </div>
       <SouqCategoryChips :categories="found.category.children ?? []" :title="t('souq.browse.categories')" />
       <NuxtPage />
     </template>
