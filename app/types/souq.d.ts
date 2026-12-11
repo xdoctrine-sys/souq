@@ -67,6 +67,95 @@ export interface SouqListing {
   expiresAt?: string | null
 }
 
+/** A category as `/api/v1/souq/taxonomy` returns it (`children` only in the tree). */
+export interface SouqCategoryNode {
+  code: string
+  nameEn: string
+  nameAr: string
+  path: string[]
+  depth: number
+  listable: boolean
+  children?: SouqCategoryNode[]
+}
+
+export interface SouqMarketCategory extends SouqCategoryNode {
+  featured: boolean
+  coverUrl: string | null
+}
+
+export interface SouqMarket {
+  code: string
+  nameEn: string
+  nameAr: string
+  descriptionEn: string | null
+  descriptionAr: string | null
+  icon: string | null
+  coverUrl: string | null
+  color: string | null
+  position: number
+  categories: SouqMarketCategory[]
+}
+
+export interface SouqLocationNode {
+  code: string
+  nameEn: string
+  nameAr: string
+  kind: string
+  children: SouqLocationNode[]
+}
+
+/** `GET /api/v1/souq/taxonomy`: everything the browse pages need, in one cached call. */
+export interface SouqTaxonomy {
+  taxonomyVersion: number
+  markets: SouqMarket[]
+  categories: SouqCategoryNode[]
+  locations: SouqLocationNode[]
+}
+
+export type SouqAttributeDataType = 'text' | 'integer' | 'decimal' | 'boolean' | 'date' | 'single_option' | 'multi_option'
+export type SouqFilterWidget = 'select' | 'multi_select' | 'range' | 'toggle' | 'none'
+
+export interface SouqAttributeOption {
+  code: string
+  nameEn: string
+  nameAr: string
+  /** Option code of the pilot attribute (`depends_on`) this option belongs to. */
+  parentOption: string | null
+  position: number
+}
+
+/** Shown only while the pilot attribute holds one of the `in` option codes. */
+export interface SouqAttributeCondition {
+  attribute: string
+  in: string[]
+}
+
+/** One entry of the effective schema of a category (`/categories/:code/schema`). */
+export interface SouqSchemaAttribute {
+  code: string
+  nameEn: string
+  nameAr: string
+  dataType: SouqAttributeDataType
+  required: boolean
+  widget: SouqFilterWidget | null
+  unit: string | null
+  min: number | string | null
+  max: number | string | null
+  maxLength: number | null
+  defaultValue: unknown
+  searchable: boolean
+  position: number
+  dependsOn: string | null
+  condition: SouqAttributeCondition | null
+  options: SouqAttributeOption[]
+}
+
+export interface SouqCategorySchema {
+  category: { code: string, nameEn: string, nameAr: string, path: string[] }
+  taxonomyVersion: number
+  attributes: SouqSchemaAttribute[]
+}
+
 /**
  * `mastodon.v1.Status` is re-exported through `masto` by a chain of
  * `export type *` (`entities/index.js` -> `v1/index.js` -> `status.js`).
