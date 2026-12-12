@@ -37,8 +37,8 @@ function getFollowedTag(status: mastodon.v1.Status): string | null {
       </button>
     </template>
     <template #default="{ item, older, newer }">
-      <!-- SUQ feed: padding (not margin, which the virtual scroller cannot measure) and the template's 1px separator -->
-      <div v-if="layout === 'feed'" py-1 border="b base">
+      <!-- SUQ feed: the card right on top of the template's 1px separator (the template's my-2xs margin resolves to nothing) -->
+      <div v-if="layout === 'feed'" border="b base">
         <StatusCard :followed-tag="getFollowedTag(item)" :status="item" :context="context" :older="older" :newer="newer" :account="account" layout="feed" />
       </div>
       <template v-else-if="virtualScroller">

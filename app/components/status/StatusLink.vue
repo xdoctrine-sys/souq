@@ -8,7 +8,8 @@ const { status, disableLink } = defineProps<{
 }>()
 
 const el = ref<HTMLElement>()
-// SUQ: the Rivage post column draws its own card padding (px-4 py-1)
+// SUQ: the Rivage post column draws its own card padding (16px by 4px), with no gap
+// under the empty reblog/pinned rows
 const feed = useStatusFeedLayout()
 const router = useRouter()
 const statusRoute = computed(() => getStatusRoute(status))
@@ -40,8 +41,8 @@ function go(evt: MouseEvent | KeyboardEvent) {
   <div
     :id="`status-${status.id}`"
     ref="el"
-    relative flex="~ col gap1"
-    :class="[feed ? 'px-4 py-1' : 'pb-2 ps-3 pe-4', { 'hover:bg-active': hover }]"
+    relative flex="~ col"
+    :class="[feed ? 'px-16px py-4px' : 'gap1 pb-2 ps-3 pe-4', { 'hover:bg-active': hover }]"
     tabindex="0"
     focus:outline-none focus-visible:ring="2 primary inset"
     aria-roledescription="status-card"

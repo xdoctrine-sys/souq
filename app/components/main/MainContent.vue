@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { back = false } = defineProps<{
+const { back = false, flush = false } = defineProps<{
   /**
    * Should we show a back button?
    * Note: this will be forced to false on xl screens to avoid duplicating the sidebar's back button.
@@ -9,6 +9,8 @@ const { back = false } = defineProps<{
   backOnSmallScreen?: boolean
   /** Do not applying overflow hidden to let use floatable components in title */
   noOverflowHidden?: boolean
+  /** SUQ: the Rivage post column starts right under the top bar, without the 24px spacer of wide screens */
+  flush?: boolean
 }>()
 
 const container = ref()
@@ -23,7 +25,7 @@ const containerClass = computed(() => {
   if (!isHydrated.value || !sticky.value || (windowHeight.value < containerHeight.value))
     return null
 
-  return 'lg:sticky lg:top-14'
+  return 'lg:sticky lg:top-56px'
 })
 
 const showBackButton = computed(() => {
@@ -41,7 +43,7 @@ const showBackButton = computed(() => {
 <template>
   <div ref="container" :class="containerClass">
     <div
-      sticky top-14 z-20
+      sticky top-56px z-20
       pt="[env(safe-area-inset-top,0)]"
       bg="[rgba(var(--rgb-bg-base),0.7)]"
       :class="{
@@ -75,7 +77,7 @@ const showBackButton = computed(() => {
     </div>
     <PwaInstallPrompt xl:hidden />
     <div :class="isHydrated && wideLayout ? 'xl:w-full sm:max-w-600px' : 'sm:max-w-600px md:max-w-756px md:shrink-0'" m-auto>
-      <div hidden :class="{ 'xl:block': $route.name !== 'tag' && !$slots.header }" h-6 />
+      <div hidden :class="{ 'xl:block': $route.name !== 'tag' && !$slots.header && !flush }" h-6 />
       <slot />
     </div>
   </div>

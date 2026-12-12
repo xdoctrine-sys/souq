@@ -21,16 +21,16 @@ const canInstall = computed(() => !!nuxtApp.$pwa?.showInstallPrompt && !nuxtApp.
 
 <template>
   <header
-    sticky top-0 z-30 flex h-14 items-center gap-2 border="b soft" bg-base px-4
+    sticky top-0 z-30 flex h-56px items-center gap-8px border="b soft" bg-base px-16px
     data-testid="nav-header"
   >
     <NuxtLink
       to="/home"
-      flex shrink-0 items-center gap-2 pe-1
+      flex shrink-0 items-center gap-8px pe-4px
       :aria-label="t('nav.home')"
       @click="onClickLogo"
     >
-      <img src="/suq-wave-logo.svg" alt="" h-8 w-8 rounded-10px>
+      <img src="/suq-wave-logo.svg" alt="" h-32px w-32px rounded-10px>
       <span hidden sm:block text-20px font-bold leading-none tracking-tight text-base>SŨQ</span>
     </NuxtLink>
 
@@ -38,7 +38,7 @@ const canInstall = computed(() => !!nuxtApp.$pwa?.showInstallPrompt && !nuxtApp.
       <SearchWidget v-if="isHydrated" header w-full max-w-545px />
     </div>
 
-    <div flex shrink-0 items-center gap-1.5>
+    <div flex shrink-0 items-center gap-6px>
       <button
         v-if="canInstall"
         type="button"
@@ -57,7 +57,7 @@ const canInstall = computed(() => !!nuxtApp.$pwa?.showInstallPrompt && !nuxtApp.
         <button
           type="button"
           :aria-label="t('souq.header.more')"
-          grid h-8 w-8 place-items-center rounded-full text-soft hover:bg-active
+          grid h-32px w-32px place-items-center rounded-full text-soft hover:bg-active
         >
           <span i-rivage:more text-18px aria-hidden="true" />
         </button>
@@ -68,6 +68,6 @@ const canInstall = computed(() => !!nuxtApp.$pwa?.showInstallPrompt && !nuxtApp.
 
 <style>
 .nav-header-chip {
-  --at-apply: 'hidden md:flex h-8 items-center rounded-full bg-chip px-3 text-12px font-semibold text-base hover:bg-active';
+  --at-apply: 'hidden md:flex h-32px items-center rounded-full bg-chip px-12px text-12px font-semibold text-base hover:bg-active';
 }
 </style>

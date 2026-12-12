@@ -55,11 +55,11 @@ const showMore = computed(() => isHydrated.value && moreOpen.value)
   <!-- SUQ: the Rivage menu. On wide screens: a "Navigation" title, four entries, then a "More" fold
        (closed at first) with the template's five entries and every other SUQ entry after them.
        Narrower layouts (icon rail, mobile drawer) show every entry, as before. -->
-  <nav sm:px3 xl:px-1 flex="~ col gap2" xl:gap-0 shrink text-size-base leading-normal md:text-lg h-full mt-1 overflow-y-auto scrollbar-hide>
+  <nav sm:px3 xl:px-4px flex="~ col gap2" xl:gap-0 shrink text-size-base leading-normal md:text-lg h-full mt-4px overflow-y-auto scrollbar-hide>
     <NavSideItem :text="$t('nav.search')" to="/search" icon="i-ri:search-line" xl:hidden :command="command" />
     <div class="spacer" sm:mx3 shrink xl:hidden role="separator" aria-hidden="true" />
 
-    <p hidden xl:block px-2 pt-1 pb-1 text-14px leading-5 font-semibold text-base>
+    <p hidden xl:block px-8px pt-4px pb-4px text-14px leading-20px font-semibold text-base>
       {{ $t('souq.nav.title') }}
     </p>
     <NavSideItem :text="$t('nav.home')" to="/home" icon="i-ri:home-5-line" user-only :command="command" />
@@ -69,13 +69,13 @@ const showMore = computed(() => isHydrated.value && moreOpen.value)
 
     <button
       type="button"
-      hidden xl:flex items-center gap-2 h-10 w-full mt-1 px-2 rounded-md
-      text-14px leading-5 font-semibold text-base text-start hover:bg-active
+      hidden xl:flex items-center gap-8px h-40px w-full mt-4px px-8px rounded-8px
+      text-14px leading-20px font-semibold text-base text-start hover:bg-active
       :aria-expanded="showMore"
       aria-controls="nav-side-more"
       @click="moreOpen = !moreOpen"
     >
-      <span i-ri:more-line text-20px aria-hidden="true" />
+      <span i-ri:more-line text-16.667px aria-hidden="true" />
       <span flex-1>{{ $t('souq.nav.more') }}</span>
       <span
         i-rivage:chevron text-16px text-secondary transition-transform duration-150 aria-hidden="true"

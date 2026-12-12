@@ -7,7 +7,7 @@ useHydratedHead({
 </script>
 
 <template>
-  <MainContent>
+  <MainContent flush>
     <template #title>
       <MainTitle as="router-link" to="/public" icon="i-ri:earth-line">
         {{ $t('title.federated_timeline') }}

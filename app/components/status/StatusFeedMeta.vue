@@ -18,15 +18,15 @@ const timeago = useTimeAgo(() => status.createdAt, timeAgoOptions)
 </script>
 
 <template>
-  <div flex min-h-8 items-center justify-between gap-1 mb-1 mt--1 text-12px data-testid="status-feed-meta">
-    <div flex min-w-0 flex-wrap items-center gap-1>
+  <div flex min-h-32px items-center justify-between gap-4px text-12px data-testid="status-feed-meta">
+    <div flex min-w-0 flex-wrap items-center gap-4px>
       <AccountHoverWrapper :account="status.account">
-        <NuxtLink :to="getAccountRoute(status.account)" flex min-w-0 items-center gap-1 hover:underline>
-          <AccountAvatar :account="status.account" h-6 w-6 shrink-0 />
+        <NuxtLink :to="getAccountRoute(status.account)" flex min-w-0 items-center gap-4px hover:underline>
+          <AccountAvatar :account="status.account" h-24px w-24px shrink-0 />
           <AccountDisplayName
             :account="status.account"
             :hide-emojis="getPreferences(userSettings, 'hideUsernameEmojis')"
-            truncate pe-1.5 font-semibold text-base
+            truncate pe-6px font-semibold text-base
           />
         </NuxtLink>
       </AccountHoverWrapper>
@@ -41,7 +41,7 @@ const timeago = useTimeAgo(() => status.createdAt, timeAgoOptions)
         <StatusEditIndicator :status="status" inline text-secondary />
       </template>
     </div>
-    <div flex shrink-0 items-center gap-1>
+    <div flex shrink-0 items-center gap-4px>
       <AccountFollowButton :account="status.account" compact />
       <StatusActionsMore v-if="actions" :status="status" />
     </div>

@@ -16,7 +16,7 @@ useHydratedHead({
 </script>
 
 <template>
-  <MainContent>
+  <MainContent flush>
     <template #title>
       <MainTitle as="router-link" to="/home" icon="i-ri:home-5-line">
         {{ $t('nav.home') }}

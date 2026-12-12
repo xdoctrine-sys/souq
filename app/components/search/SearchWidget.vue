@@ -70,10 +70,10 @@ function activate() {
 <template>
   <div ref="el" relative group>
     <div
-      h10 flex="~ row" items-center relative
+      flex="~ row" items-center relative
       :class="header
-        ? 'rounded-full bg-sunken ps-3 pe-10 focus-within:bg-raised focus-within:outline-1 focus-within:outline-solid focus-within:outline-$c-border'
-        : 'bg-base border border-base ps-4 pe-1 rounded-3 focus-within:box-shadow-outline'"
+        ? 'h-40px rounded-full bg-sunken ps-12px pe-40px focus-within:bg-raised focus-within:outline-1 focus-within:outline-solid focus-within:outline-$c-border'
+        : 'h10 bg-base border border-base ps-4 pe-1 rounded-3 focus-within:box-shadow-outline'"
     >
       <div v-if="header" i-rivage:search text-18px pointer-events-none text-secondary class="rtl-flip" />
       <div v-else i-ri:search-2-line pointer-events-none text-secondary mt="1px" class="rtl-flip" />
@@ -85,9 +85,8 @@ function activate() {
         w-full
         bg-transparent
         outline="focus:none"
-        ps-3
         pe-1
-        ml-1
+        :class="header ? 'ps-6px text-14px' : 'ps-3 ml-1'"
         :placeholder="header ? t('souq.header.search') : t('nav.search')"
         pb="1px"
         placeholder-text-secondary
@@ -99,10 +98,10 @@ function activate() {
       <button v-if="query.length" btn-action-icon text-secondary @click="query = ''; input?.focus()">
         <span aria-hidden="true" class="i-ri:close-line" />
       </button>
-      <img v-if="header" src="/suq-wave-logo.svg" alt="" pointer-events-none absolute inset-ie-3 h-6 w-6 rounded-md op-80>
+      <img v-if="header" src="/suq-wave-logo.svg" alt="" pointer-events-none absolute inset-ie-12px h-24px w-24px rounded-6px op-80>
     </div>
     <!-- Results -->
-    <div left-0 top-11 absolute w-full z-10 group-focus-within="pointer-events-auto visible" invisible pointer-events-none>
+    <div left-0 :class="header ? 'top-44px' : 'top-11'" absolute w-full z-10 group-focus-within="pointer-events-auto visible" invisible pointer-events-none>
       <div w-full bg-base border="~ base" rounded-3 max-h-100 overflow-auto :class="results.length === 0 ? 'py2' : null">
         <span v-if="query.trim().length === 0" block text-center text-sm text-secondary>
           {{ t('search.search_desc') }}

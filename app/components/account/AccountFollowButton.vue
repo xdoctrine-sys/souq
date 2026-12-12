@@ -108,7 +108,7 @@ function compactClick() {
   <button
     v-if="showCompact"
     type="button"
-    h-6 shrink-0 rounded-full px-2.5 text-12px font-semibold transition-colors
+    h-24px shrink-0 rounded-full px-10px text-12px font-semibold transition-colors
     :class="compactJoined ? 'bg-chip text-secondary hover:bg-active' : accent ? 'bg-primary text-on-primary hover:brightness-110' : 'bg-white text-[#1a1a1b] hover:brightness-95'"
     :aria-pressed="compactJoined"
     data-testid="status-feed-join"

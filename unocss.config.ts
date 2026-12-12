@@ -48,6 +48,8 @@ export default defineConfig({
       'text-soft': 'text-$c-text-soft',
       'text-link-blue': 'text-$c-link',
       'text-downvote': 'text-$c-downvote',
+      'text-hot': 'text-$c-hot',
+      'text-cold': 'text-$c-cold',
       'text-on-primary': 'text-$c-text-on-primary',
 
       // buttons
@@ -101,6 +103,17 @@ export default defineConfig({
         script: 'Homemade Apple',
       },
     }),
+  ],
+  // SUQ: the Rivage glyphs keep their exact size (text-18px draws an 18px icon), as in
+  // the template, instead of Elk's 1.2 icon scale.
+  postprocess: [
+    (util) => {
+      if (!util.selector.includes('i-rivage\\:'))
+        return
+      util.entries = util.entries.map(([key, value]) =>
+        key === 'width' || key === 'height' || key === 'min-width' ? [key, '1em'] : [key, value],
+      )
+    },
   ],
   transformers: [
     transformerDirectives(),

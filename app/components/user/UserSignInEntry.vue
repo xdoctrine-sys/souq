@@ -30,20 +30,20 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
       </div>
     </div>
 
-    <div rounded-4 border="~ base" bg-raised p-4 data-testid="nav-side-signup">
-      <p text-center text-14px leading-5 font-semibold text-base>
+    <div rounded-16px border="~ base" bg-raised p-16px data-testid="nav-side-signup">
+      <p text-center text-14px leading-20px font-semibold text-base>
         {{ $t('souq.nav.signup.title') }}
       </p>
-      <div mt-3 flex="~ col gap-2">
+      <div mt-12px flex="~ col gap-8px">
         <SouqSoon>
           <button type="button" class="nav-side-signup-pill" w-full>
-            <span i-ri:checkbox-blank-circle-line text-16px aria-hidden="true" />
+            <span i-ri:checkbox-blank-circle-line text-13.333px aria-hidden="true" />
             {{ $t('souq.nav.signup.google') }}
           </button>
         </SouqSoon>
         <SouqSoon>
           <button type="button" class="nav-side-signup-pill" w-full>
-            <span i-ri:checkbox-blank-circle-line text-16px aria-hidden="true" />
+            <span i-ri:checkbox-blank-circle-line text-13.333px aria-hidden="true" />
             {{ $t('souq.nav.signup.apple') }}
           </button>
         </SouqSoon>
@@ -56,10 +56,10 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
           {{ $t('souq.nav.signup.email') }}
         </button>
       </div>
-      <p mt-3 text-11px leading-4 text-secondary>
+      <p mt-12px text-11px leading-16px text-secondary>
         {{ $t('souq.nav.signup.fine') }}
       </p>
-      <p v-if="isHydrated" mt-2 text-11px leading-4 text-secondary>
+      <p v-if="isHydrated" mt-8px text-11px leading-16px text-secondary>
         <i18n-t keypath="user.sign_in_notice_title">
           <strong>{{ serverLabel }}</strong>
         </i18n-t>
@@ -68,19 +68,19 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
 
     <!-- SUQ: the advert slot under the card, same 280-wide format as the Rivage template,
          with a car showroom picture (ben, 2026-12-12); the button is not wired yet -->
-    <div mt-2 rounded-4 overflow-hidden bg-sunken data-testid="nav-side-ad">
+    <div mt-8px rounded-16px overflow-hidden bg-sunken data-testid="nav-side-ad">
       <img src="/suq-ad-showroom.svg" :alt="$t('souq.nav.ad.alt')" block w-full>
-      <div flex items-center gap-2 h-36px px-16px bg="[#0b1218]">
+      <div flex items-center gap-8px h-36px px-16px bg="[#0b1218]">
         <div flex-1 min-w-0>
-          <p truncate text-15px leading-4 font-bold text="[#f2f5f7]">
+          <p truncate text-15px leading-16px font-bold text="[#f2f5f7]">
             {{ $t('souq.nav.ad.title') }}
           </p>
-          <p truncate text-10px leading-3 text="[#9fb0bb]">
+          <p truncate text-10px leading-12px text="[#9fb0bb]">
             {{ $t('souq.nav.ad.tagline') }}
           </p>
         </div>
         <SouqSoon>
-          <button type="button" h-20px min-w-70px px-3 rounded-full bg-primary text-10px font-bold text-on-primary hover:brightness-110>
+          <button type="button" h-20px min-w-70px px-12px rounded-full bg-primary text-10px font-bold text-on-primary hover:brightness-110>
             {{ $t('souq.nav.ad.action') }}
           </button>
         </SouqSoon>
@@ -91,6 +91,6 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
 
 <style scoped>
 .nav-side-signup-pill {
-  --at-apply: flex h-9 items-center justify-center gap-2 rounded-full border border-base bg-white text-12px font-semibold text-[#1a1a1b] select-none hover:brightness-95;
+  --at-apply: flex h-36px items-center justify-center gap-8px rounded-full border border-base bg-white text-12px font-semibold text-[#1a1a1b] select-none hover:brightness-95;
 }
 </style>

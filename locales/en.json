@@ -689,7 +689,7 @@
     "feed": {
       "award": "Award",
       "comments": "{v} comments|{v} comment|{v} comments",
-      "downvote": "Downvote",
+      "downvote": "Freeze",
       "image_n": "Image {0}",
       "image_next": "Next image",
       "image_previous": "Previous image",
@@ -706,7 +706,7 @@
         "top": "Top"
       },
       "sort_by": "Sort by",
-      "upvote": "Upvote"
+      "upvote": "Hot"
     },
     "header": {
       "get_app": "Get the app",

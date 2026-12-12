@@ -254,7 +254,7 @@ onMounted(async () => {
   --c-overlay-control-bg: color-mix(in srgb, var(--c-bg-active) 85%, transparent);
   --c-overlay-control-hover: var(--c-bg-active);
   --c-progress-track: rgb(243 243 243 / 0.38);
-  /* Under the top bar (3.5rem), the page header and above the bottom bar on phones. */
+  /* Under the top bar (56px), the page header and above the bottom bar on phones. */
   height: calc(100dvh - 11rem);
 }
 @media (min-width: 640px) {
