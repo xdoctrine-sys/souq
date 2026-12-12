@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
+import type { StatusLayout } from '~/constants/symbols'
+import { InjectionKeyStatusLayout } from '~/constants/symbols'
 
 const { actions = true, isNested = false, disableLink = false, older, newer, hasOlder, hasNewer, main, account, ...props } = defineProps<{
   status: mastodon.v1.Status
@@ -23,7 +25,14 @@ const { actions = true, isNested = false, disableLink = false, older, newer, has
   // to the main expanded post
   main?: mastodon.v1.Status
   account?: mastodon.v1.Account
+  /** SUQ: 'feed' draws the card like the Rivage template's post column. */
+  layout?: StatusLayout
 }>()
+
+// Every card provides its own layout, so a nested card (reblog, quote) never
+// inherits the feed look from its parent.
+provide(InjectionKeyStatusLayout, computed(() => props.layout))
+const feed = computed(() => props.layout === 'feed')
 
 const userSettings = useUserSettings()
 
@@ -72,18 +81,25 @@ const showUpperBorder = computed(() => newer && !directReply.value)
 const showReplyTo = computed(() => !replyToMain.value && !directReply.value)
 
 const forceShow = ref(false)
+
+// SUQ feed: a listing's own title heads the card, as the template's post title.
+const listingTitle = computed(() => {
+  const listing = status.value.souqListing
+  if (!listing?.title)
+    return undefined
+  const own = !!currentUser.value && status.value.account.id === currentUser.value.account.id
+  return listing.state !== 'hidden' || own ? listing.title : undefined
+})
 </script>
 
 <template>
   <StatusLink
     cursor-pointer
-    hover-bg-active
-    rounded-3
-    transition-100
+    :class="feed ? 'status-feed' : 'hover-bg-active rounded-3 transition-100'"
     :status="status" :hover="hover" :disable-link="disableLink"
   >
     <!-- Upper border -->
-    <div :h="showUpperBorder ? '1px' : '0'" w-auto bg-border mb-1 z--1 />
+    <div v-if="!feed" :h="showUpperBorder ? '1px' : '0'" w-auto bg-border mb-1 z--1 />
 
     <slot name="meta">
       <!-- followed hashtag badge -->
@@ -91,7 +107,7 @@ const forceShow = ref(false)
         <div
           v-if="!!followedTag && followedTag !== ''"
           flex="~ gap2" items-center h-auto text-sm text-orange
-          m="is-5" p="t-1 is-5"
+          pt-1 :class="feed ? '' : 'ms-5 ps-5'"
           relative text-secondary ws-nowrap
         >
           <div i-ri:hashtag />
@@ -105,7 +121,7 @@ const forceShow = ref(false)
         <div
           v-if="isPinned"
           flex="~ gap2" items-center h-auto text-sm text-orange
-          m="is-5" p="t-1 is-5"
+          pt-1 :class="feed ? '' : 'ms-5 ps-5'"
           relative text-secondary ws-nowrap
         >
           <div i-ri:pushpin-line />
@@ -117,12 +133,11 @@ const forceShow = ref(false)
       <template v-if="status.inReplyToAccountId">
         <StatusReplyingTo
           v-if="showReplyTo"
-          m="is-5" p="t-1 is-5"
+          pt-1 :class="[feed ? '' : 'ms-5 ps-5', inNotification ? 'text-secondary-light' : '']"
           :status="status"
           :is-self-reply="isSelfReply"
-          :class="inNotification ? 'text-secondary-light' : ''"
         />
-        <div flex="~ col gap-1" items-center pos="absolute top-0 inset-is-0" w="77px" z--1>
+        <div v-if="!feed" flex="~ col gap-1" items-center pos="absolute top-0 inset-is-0" w="77px" z--1>
           <template v-if="showReplyTo">
             <div w="1px" h="0.5" border="x base" mt-3 />
             <div w="1px" h="0.5" border="x base" />
@@ -139,9 +154,10 @@ const forceShow = ref(false)
           flex="~" items-center
           p="t-1 b-0.5 x-1px"
           relative text-secondary ws-nowrap
+          :class="feed ? 'gap-1 text-12px' : ''"
         >
-          <div i-ri:repeat-fill me-46px text-green w-16px h-16px class="status-boosted" />
-          <div absolute top-1 ms-24px w-32px h-32px rounded-full>
+          <div i-ri:repeat-fill text-green w-16px h-16px class="status-boosted" :class="feed ? '' : 'me-46px'" />
+          <div :class="feed ? 'w-16px h-16px' : 'absolute top-1 ms-24px w-32px h-32px'" rounded-full>
             <AccountHoverWrapper :account="rebloggedBy">
               <NuxtLink :to="getAccountRoute(rebloggedBy)">
                 <AccountAvatar :account="rebloggedBy" />
@@ -167,6 +183,29 @@ const forceShow = ref(false)
           </div>
         </div>
       </template>
+      <!-- SUQ: the Rivage post column -->
+      <div v-else-if="feed" flex="~ col 1" min-w-0>
+        <StatusFeedMeta :status="status" :actions="actions !== false" />
+        <NuxtLink
+          v-if="listingTitle"
+          :to="statusRoute"
+          dir="auto"
+          class="status-feed-title"
+          @click="cacheStatus(status)"
+        >
+          {{ listingTitle }}
+        </NuxtLink>
+        <StatusContent
+          :status="status"
+          :newer="newer"
+          :context="context"
+          :is-preview="isPreview"
+          :in-notification="inNotification"
+          :is-nested="isNested"
+          :class="listingTitle ? 'status-feed-with-title' : 'status-feed-text'"
+        />
+        <StatusFeedActions v-if="actions !== false" v-show="!getPreferences(userSettings, 'zenMode')" :status="status" />
+      </div>
       <template v-else>
         <!-- Avatar -->
         <div relative>

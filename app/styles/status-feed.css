@@ -1,0 +1,53 @@
+/*
+ * SUQ: the Rivage template's post column (StatusCard layout="feed").
+ * Values are the template's own (FeedCard, PostTitle, TextCard).
+ */
+
+/* A post: its own sunken surface, rounded from 768 px, lighter on hover. */
+.status-feed {
+  --at-apply: 'bg-sunken transition-colors md:rounded-4 hover:bg-active focus-within:bg-active';
+}
+
+/* A listing's title, or the first paragraph of a plain post, is the post title. */
+.status-feed-title,
+.status-feed-text > .status-body > .content-rich > p:first-child {
+  --at-apply: 'mb-1 md:mb-2 block of-hidden text-16px md:text-18px font-semibold leading-5 md:leading-6 text-base';
+}
+
+.status-feed-title:visited {
+  --at-apply: 'text-soft';
+}
+
+/* The rest of the text is the post body. */
+.status-feed-text > .status-body > .content-rich > p:not(:first-child),
+.status-feed-with-title > .status-body > .content-rich {
+  --at-apply: 'mt-1 text-14px leading-6 text-soft';
+}
+
+/* A link (template LinkCard): bordered row, domain and title, thumbnail at the end. */
+.status-feed-link {
+  --at-apply: 'rounded-2 border border-base bg-transparent p-2 hover:bg-sunken';
+}
+.status-feed-link > div {
+  --at-apply: 'flex-row-reverse items-center gap-3';
+}
+.status-feed-link .status-feed-link-thumb {
+  --at-apply: 'h-16 w-24 min-w-24 rounded-1';
+}
+.status-feed-link .status-feed-link-info {
+  --at-apply: 'min-w-0 flex-1 p-0';
+}
+.status-feed-link .status-feed-link-info > p:first-child {
+  --at-apply: 'truncate text-12px text-secondary';
+}
+.status-feed-link .status-feed-link-info > strong {
+  --at-apply: 'mt-0.5 line-clamp-2 text-14px font-normal text-soft';
+}
+.status-feed-link .status-feed-link-info > p:last-child:not(:first-child) {
+  display: none;
+}
+
+/* A poll (template PostPoll): one pill per choice. */
+.status-feed .poll-wrapper form label {
+  --at-apply: 'h-9 w-full rounded-full border border-base px-3 text-14px hover:border-secondary hover:bg-sunken';
+}

@@ -17,6 +17,6 @@ if (currentUser.value !== undefined) {
 
 <template>
   <div>
-    <TimelinePaginator :followed-tags="followedTags" v-bind="{ paginator, stream }" :preprocess="preprocess" context="public" />
+    <TimelineFeed :followed-tags="followedTags" v-bind="{ paginator, stream }" :preprocess="preprocess" context="public" />
   </div>
 </template>

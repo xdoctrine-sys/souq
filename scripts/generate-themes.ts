@@ -1,11 +1,18 @@
 import type { ThemeColors } from '../app/composables/settings'
 import chroma from 'chroma-js'
 
+// SUQ: the Rivage template's accent comes first, so it is the default theme
+// colour; Elk's own nine colours stay selectable after it.
+export const RIVAGE_ACCENT = '#ff4500'
+
 // #cc7d24 -> hcl(67.14,62.19,59.56)
-export const themesColor = Array.from(
-  { length: 9 },
-  (_, i) => chroma.hcl((67.14 + i * 40) % 360, 62.19, 59.56).hex(),
-)
+export const themesColor = [
+  RIVAGE_ACCENT,
+  ...Array.from(
+    { length: 9 },
+    (_, i) => chroma.hcl((67.14 + i * 40) % 360, 62.19, 59.56).hex(),
+  ),
+]
 
 export function getThemeColors(primary: string): ThemeColors {
   const c = chroma(primary)

@@ -680,6 +680,28 @@
       "tab_discussions": "Discussions",
       "tab_listings": "Listings"
     },
+    "feed": {
+      "award": "Award",
+      "comments": "{v} comments|{v} comment|{v} comments",
+      "downvote": "Downvote",
+      "image_n": "Image {0}",
+      "image_next": "Next image",
+      "image_previous": "Previous image",
+      "join": "Join",
+      "joined": "Joined",
+      "scope": "Everywhere",
+      "share": "Share",
+      "soon": "Coming soon",
+      "sort": {
+        "best": "Best",
+        "hot": "Popular",
+        "new": "New",
+        "rising": "Rising",
+        "top": "Top"
+      },
+      "sort_by": "Sort by",
+      "upvote": "Upvote"
+    },
     "listing": {
       "category_unknown": "Uncategorized",
       "location_unknown": "Unknown location",

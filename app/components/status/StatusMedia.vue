@@ -7,6 +7,10 @@ const { status, isPreview = false } = defineProps<{
   isPreview?: boolean
 }>()
 
+// SUQ: the Rivage post column draws media its own way (audio keeps Elk's)
+const feed = useStatusFeedLayout()
+const feedMedia = computed(() => feed.value && !status.mediaAttachments.some(a => a.type === 'audio'))
+
 const gridColumnNumber = computed(() => {
   const num = status.mediaAttachments.length
   if (num <= 1)
@@ -19,7 +23,8 @@ const gridColumnNumber = computed(() => {
 </script>
 
 <template>
-  <div class="status-media-container">
+  <StatusMediaFeed v-if="feedMedia" :attachments="status.mediaAttachments" :is-preview="isPreview" />
+  <div v-else class="status-media-container">
     <template v-for="attachment of status.mediaAttachments" :key="attachment.id">
       <StatusAttachment
         :attachment="attachment"

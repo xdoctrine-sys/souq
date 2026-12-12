@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
+import type { StatusLayout } from '~/constants/symbols'
 
-const { account, buffer = 10, endMessage = true, followedTags = [] } = defineProps<{
+const { account, buffer = 10, endMessage = true, followedTags = [], layout } = defineProps<{
   paginator: mastodon.Paginator<mastodon.v1.Status[], mastodon.rest.v1.ListAccountStatusesParams>
   stream?: mastodon.streaming.Subscription
   context?: mastodon.v2.FilterContext
@@ -10,6 +11,8 @@ const { account, buffer = 10, endMessage = true, followedTags = [] } = definePro
   preprocess?: (items: mastodon.v1.Status[]) => mastodon.v1.Status[]
   buffer?: number
   endMessage?: boolean | string
+  /** SUQ: 'feed' draws the Rivage post column (cards separated by a 1px line). */
+  layout?: StatusLayout
 }>()
 
 const { formatNumber } = useHumanReadableNumber()
@@ -34,7 +37,11 @@ function getFollowedTag(status: mastodon.v1.Status): string | null {
       </button>
     </template>
     <template #default="{ item, older, newer }">
-      <template v-if="virtualScroller">
+      <!-- SUQ feed: padding (not margin, which the virtual scroller cannot measure) and the template's 1px separator -->
+      <div v-if="layout === 'feed'" py-1 border="b base">
+        <StatusCard :followed-tag="getFollowedTag(item)" :status="item" :context="context" :older="older" :newer="newer" :account="account" layout="feed" />
+      </div>
+      <template v-else-if="virtualScroller">
         <StatusCard :followed-tag="getFollowedTag(item)" :status="item" :context="context" :older="older" :newer="newer" :account="account" />
       </template>
       <template v-else>

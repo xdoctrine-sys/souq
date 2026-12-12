@@ -31,6 +31,9 @@ const { t } = useI18n()
 const userSettings = useUserSettings()
 const useStarFavoriteIcon = usePreferences('useStarFavoriteIcon')
 
+// SUQ: in the Rivage post column, bookmarking lives in this menu
+const feed = useStatusFeedLayout()
+
 const isAuthor = computed(() => status.value.account.id === currentUser.value?.account.id)
 
 const { client } = useMasto()
@@ -138,7 +141,7 @@ function showReactedBy() {
       color="text-primary"
       hover="text-primary"
       elk-group-hover="bg-primary-light"
-      icon="i-ri:more-line"
+      :icon="feed ? 'i-rivage:more' : 'i-ri:more-line'"
       my--2
     />
 
@@ -177,20 +180,21 @@ function showReactedBy() {
             :disabled="isLoading.favourited"
             @click="toggleFavourite()"
           />
-
-          <CommonDropdownItem
-            is="button"
-            :text="status.bookmarked ? $t('action.bookmarked') : $t('action.bookmark')"
-            :icon="status.bookmarked ? 'i-ri:bookmark-fill' : 'i-ri:bookmark-line'"
-            :class="status.bookmarked
-              ? useStarFavoriteIcon ? 'text-rose' : 'text-yellow'
-              : ''
-            "
-            :command="command"
-            :disabled="isLoading.bookmarked"
-            @click="toggleBookmark()"
-          />
         </template>
+
+        <CommonDropdownItem
+          is="button"
+          v-if="(getPreferences(userSettings, 'zenMode') && !details) || feed"
+          :text="status.bookmarked ? $t('action.bookmarked') : $t('action.bookmark')"
+          :icon="status.bookmarked ? 'i-ri:bookmark-fill' : 'i-ri:bookmark-line'"
+          :class="status.bookmarked
+            ? useStarFavoriteIcon ? 'text-rose' : 'text-yellow'
+            : ''
+          "
+          :command="command"
+          :disabled="isLoading.bookmarked"
+          @click="toggleBookmark()"
+        />
 
         <CommonDropdownItem
           is="button"
