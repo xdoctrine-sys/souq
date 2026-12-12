@@ -16,19 +16,21 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
 </script>
 
 <template>
-  <!-- SUQ: on wide screens the left sidebar is pinned to the window edge, full height (SUQ mockup, ben 2026-12-11) -->
   <!-- SUQ: the Rivage top bar (3.5rem) sits above the three columns, so they stick below it -->
+  <!-- SUQ: on wide screens the columns sit side by side as in the Rivage template: menu 288px,
+       timeline 756px, right column 316px, 16px apart, centred in 1392px (ben, 2026-12-12) -->
   <NavHeader />
-  <div h-full xl:ps-72 :data-mode="isHydrated && isGrayscale ? 'grayscale' : ''">
-    <main flex w-full mxa lg:max-w-80rem xl:justify-center>
-      <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-72 zen-hide" hidden sm:flex justify-end relative xl:fixed xl:top-14 xl:inset-is-0 xl:z-10 xl:h="[calc(100dvh-3.5rem)]" bg-base>
+  <div h-full :data-mode="isHydrated && isGrayscale ? 'grayscale' : ''">
+    <main flex w-full mxa lg:max-w-80rem xl:max-w-1392px xl:justify-center xl:gap-16px xl:px-16px>
+      <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-72 zen-hide" hidden sm:flex justify-end relative xl:shrink-0 xl:basis-288px>
         <div sticky top-14 w-20 xl:w-full h="[calc(100dvh-3.5rem)]" flex="~ col" lt-xl-items-center>
           <slot name="left">
             <div flex="~ col" overflow-y-auto scrollbar-hide justify-between h-full max-w-full overflow-x-hidden>
               <NavTitle />
-              <NavSide command />
-              <div flex-auto />
-              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base :class="currentUser ? 'xl:border-t xl:border-base' : ''">
+              <!-- SUQ: a visitor who is not signed in sees the sign-up card instead of the menu (ben, 2026-12-12) -->
+              <NavSide command :class="isHydrated && !currentUser ? 'xl:hidden' : ''" />
+              <div flex-auto :class="isHydrated && !currentUser ? 'xl:hidden' : ''" />
+              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base :class="currentUser ? 'xl:border-t xl:border-base' : 'xl:static xl:order-first xl:pt-3'">
                 <div hidden xl:block>
                   <UserSignInEntry v-if="!currentUser" />
                 </div>
@@ -55,7 +57,7 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
           </slot>
         </div>
       </aside>
-      <div w-full min-h-screen :class="isHydrated && wideLayout ? 'xl:w-full sm:w-600px' : 'sm:w-600px md:shrink-0'" border-base>
+      <div w-full min-h-screen :class="isHydrated && wideLayout ? 'xl:w-full sm:w-600px' : 'sm:w-600px md:shrink-0 xl:w-full xl:max-w-756px xl:shrink'" border-base>
         <div min-h="[calc(100vh-3.5rem)]" sm:min-h-screen>
           <slot />
         </div>
@@ -64,8 +66,8 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
           <NavBottom v-if="isHydrated" sm:hidden />
         </div>
       </div>
-      <aside v-if="isHydrated && !wideLayout" class="hidden lg:w-1/5 xl:w-1/4 sm:none xl:block zen-hide">
-        <div sticky top-14 h="[calc(100dvh-3.5rem)]" flex="~ col" gap-2 py3 ms-2>
+      <aside v-if="isHydrated && !wideLayout" class="hidden lg:w-1/5 xl:w-316px xl:shrink-0 sm:none xl:block zen-hide">
+        <div sticky top-14 h="[calc(100dvh-3.5rem)]" flex="~ col" gap-2 py3 ms-2 xl:ms-0>
           <slot name="right">
             <!-- SUQ: the search field lives in the top bar now -->
 
