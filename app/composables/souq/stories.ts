@@ -67,3 +67,59 @@ export function readVideoFile(file: File): Promise<{ type: string, width: number
     video.src = url
   })
 }
+
+/** A story arrived by streaming (`update` on `public:local:media`), if it is one. */
+export function isPlayableStory(status: mastodon.v1.Status): boolean {
+  return !!status.souqStory && !!storyVideo(status)
+}
+
+export interface SouqStoryLists {
+  /** Stories on screen, newest first. */
+  stories: mastodon.v1.Status[]
+  /** Stories received by streaming, not shown yet (newest first). */
+  incoming: mastodon.v1.Status[]
+}
+
+/**
+ * Applies one streaming event to the Stories lists, like the Mastodon home
+ * timeline: a new story waits in `incoming` (shown behind a "new stories"
+ * button, so the story being watched never moves), an edit replaces the
+ * story in place, and a deletion removes it. Returns the index of the story
+ * on screen after the change.
+ */
+export function applyStoryStreamEvent(lists: SouqStoryLists, index: number, event: { event: string, payload: unknown }): number {
+  if (event.event === 'update') {
+    const status = event.payload as mastodon.v1.Status
+    if (!isPlayableStory(status) || lists.stories.some(story => story.id === status.id) || lists.incoming.some(story => story.id === status.id))
+      return index
+    lists.incoming.unshift(status)
+    return index
+  }
+
+  if (event.event === 'status.update') {
+    const status = event.payload as mastodon.v1.Status
+    for (const list of [lists.stories, lists.incoming]) {
+      const position = list.findIndex(story => story.id === status.id)
+      if (position < 0)
+        continue
+      if (isPlayableStory(status))
+        list[position] = status
+      else
+        list.splice(position, 1)
+    }
+    return Math.min(index, Math.max(lists.stories.length - 1, 0))
+  }
+
+  if (event.event === 'delete') {
+    const id = event.payload as string
+    lists.incoming = lists.incoming.filter(story => story.id !== id)
+    const position = lists.stories.findIndex(story => story.id === id)
+    if (position < 0)
+      return index
+    lists.stories.splice(position, 1)
+    const next = position < index ? index - 1 : index
+    return Math.min(next, Math.max(lists.stories.length - 1, 0))
+  }
+
+  return index
+}
