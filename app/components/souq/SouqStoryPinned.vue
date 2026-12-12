@@ -1,17 +1,18 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
+import { formatSouqAmount } from '~/composables/souq/listing'
 import { SOUQ_STORY_PINNED_LIMIT } from '~/composables/souq/stories'
 
 /*
  * "Pinned" next to a story (SUQ mockup, PinnedGrid): the posts the author
- * pinned on their page, up to 6, as 9:16 thumbnails in 3 columns, and "See
+ * pinned on their page, up to 6, as square cards (cover + title, price for a listing) in 3 columns, and "See
  * all" to their profile. Fetched once per author (cached by key).
  */
 const { account } = defineProps<{
   account: mastodon.v1.Account
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const { client } = useMasto()
 
 const { data: pinned } = useAsyncData(
@@ -25,6 +26,15 @@ const { data: pinned } = useAsyncData(
 
 function cover(post: mastodon.v1.Status) {
   return post.mediaAttachments[0]?.previewUrl || undefined
+}
+
+function price(post: mastodon.v1.Status) {
+  const value = post.souqListing?.price
+  if (!value)
+    return undefined
+  if (value.mode === 'free')
+    return t('souq.listing.price.free')
+  return value.amount && value.currency ? formatSouqAmount(value.amount, value.currency, locale.value) : undefined
 }
 
 function title(post: mastodon.v1.Status) {
@@ -44,21 +54,24 @@ function title(post: mastodon.v1.Status) {
         <span i-ri:arrow-right-s-line class="rtl-flip" text-14px aria-hidden="true" />
       </NuxtLink>
     </div>
-    <div grid grid-cols-3 gap-1>
+    <div grid grid-cols-3 gap-6px>
       <NuxtLink
         v-for="post in pinned"
         :key="post.id"
         :to="getStatusRoute(post)"
         :title="title(post)"
-        class="group"
-        relative block w-full overflow-hidden rounded-8px border border-base bg-$c-stage
-        style="aspect-ratio: 9 / 16"
+        class="group bg-$c-bg-card"
+        flex flex-col overflow-hidden rounded-8px border border-base
+        data-testid="souq-story-pinned-card"
       >
-        <img v-if="cover(post)" :src="cover(post)" alt="" h-full w-full object-cover transition-transform duration-200 group-hover:scale-105 loading="lazy">
-        <span
-          class="text-$c-overlay-text" pointer-events-none absolute inset-x-0 bottom-0 truncate px-1.5 py-1 text-start text-10px font-semibold leading-tight dir="auto"
-          style="background: linear-gradient(to top, var(--c-overlay-scrim), var(--c-overlay-scrim-soft) 55%, transparent)"
-        >{{ title(post) }}</span>
+        <span class="bg-$c-stage" relative block w-full overflow-hidden style="aspect-ratio: 1 / 1">
+          <img v-if="cover(post)" :src="cover(post)" alt="" absolute inset-0 h-full w-full object-cover transition-transform duration-200 group-hover:scale-105 loading="lazy">
+          <span v-else i-ri:file-text-line absolute inset-0 m-auto text-20px text-secondary aria-hidden="true" />
+        </span>
+        <span flex flex-col gap-1px px-6px py-5px text-start dir="auto">
+          <span truncate text-11px font-semibold leading-14px text-base>{{ title(post) }}</span>
+          <span v-if="price(post)" truncate text-10px font-semibold leading-12px text-primary>{{ price(post) }}</span>
+        </span>
       </NuxtLink>
     </div>
   </section>
