@@ -3,11 +3,13 @@
  * A card of the Rivage right column: rounded panel, small uppercase heading,
  * optional fold chevron and a "See more / See less" toggle under the rows.
  */
-const { title, foldable = false, more = false } = defineProps<{
+const { title, foldable = false, more = false, moreTo } = defineProps<{
   title: string
   foldable?: boolean
   /** Show the "See more / See less" toggle */
   more?: boolean
+  /** With `more`: "See more" opens this page instead of unfolding the rows */
+  moreTo?: string
 }>()
 
 const open = defineModel<boolean>('open', { default: true })
@@ -33,8 +35,15 @@ const expanded = defineModel<boolean>('expanded', { default: false })
     </div>
     <template v-if="open">
       <slot />
+      <NuxtLink
+        v-if="more && moreTo"
+        :to="moreTo"
+        mt-1 h-7 inline-flex items-center text-12px font-semibold text-soft hover:underline
+      >
+        {{ $t('souq.aside.see_more') }}
+      </NuxtLink>
       <button
-        v-if="more"
+        v-else-if="more"
         type="button"
         mt-1 h-7 text-12px font-semibold text-soft hover:underline
         :aria-expanded="expanded"

@@ -2,26 +2,40 @@
 import type { mastodon } from 'masto'
 
 /**
- * Rivage right column, "Popular SUQ": the most active local accounts of the
- * server's public directory, each with a Join (follow) pill.
+ * Rivage right column, "Popular SUQ".
+ * Signed in: Mastodon's suggestions for this person (accounts their network follows,
+ * staff picks, active local accounts), with "See more" opening Explore › For you.
+ * Visitor: the most active local accounts of the public directory, unfolding in place.
+ * The list is fetched again every few minutes and when the tab comes back into view.
  */
 const SHOWN = 5
+const REFRESH_MS = 5 * 60 * 1000
 
 const { client } = useMasto()
 const { formatHumanReadableNumber } = useHumanReadableNumber()
 
 const accounts = ref<mastodon.v1.Account[]>([])
 const expanded = ref(false)
+const signedIn = computed(() => !!currentUser.value)
 const rows = computed(() => expanded.value ? accounts.value : accounts.value.slice(0, SHOWN))
+const moreTo = computed(() => signedIn.value ? `/${currentServer.value}/explore/users` : undefined)
 
-onMounted(async () => {
+async function load() {
   try {
-    accounts.value = await client.value.v1.directory.list({ order: 'active', local: true, limit: SHOWN * 2 })
+    accounts.value = signedIn.value
+      ? (await client.value.v2.suggestions.list({ limit: SHOWN * 2 })).map(s => s.account)
+      : await client.value.v1.directory.list({ order: 'active', local: true, limit: SHOWN * 2 })
   }
   catch {
-    accounts.value = []
+    // keep what is already shown
   }
-})
+}
+
+onMounted(load)
+watch(() => currentUser.value?.account.id, load)
+useIntervalFn(load, REFRESH_MS)
+const visibility = useDocumentVisibility()
+watch(visibility, v => v === 'visible' && load())
 </script>
 
 <template>
@@ -31,6 +45,7 @@ onMounted(async () => {
     :title="$t('souq.aside.popular')"
     foldable
     :more="accounts.length > SHOWN"
+    :more-to="moreTo"
     data-testid="aside-popular"
   >
     <ul mt-2 flex="~ col" gap-2>

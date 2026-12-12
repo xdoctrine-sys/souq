@@ -2,33 +2,40 @@
 import type { mastodon } from 'masto'
 
 /**
- * Rivage right column, "Discover": the server's trending hashtags, four at rest
- * and the rest behind "See more".
+ * Rivage right column, "Discover": the server's trending hashtags (Mastodon ranks them
+ * from recent use across the server), four shown, "See more" opening Explore › Hashtags.
+ * Fetched again every few minutes and when the tab comes back into view.
  */
 const SHOWN = 4
+const REFRESH_MS = 5 * 60 * 1000
 
 const { client } = useMasto()
 
 const tags = ref<mastodon.v1.Tag[]>([])
-const expanded = ref(false)
-const rows = computed(() => expanded.value ? tags.value : tags.value.slice(0, SHOWN))
+const rows = computed(() => tags.value.slice(0, SHOWN))
+const moreTo = computed(() => `/${currentServer.value}/explore/tags`)
 
-onMounted(async () => {
+async function load() {
   try {
-    tags.value = await client.value.v1.trends.tags.list({ limit: SHOWN * 2 })
+    tags.value = await client.value.v1.trends.tags.list({ limit: SHOWN })
   }
   catch {
-    tags.value = []
+    // keep what is already shown
   }
-})
+}
+
+onMounted(load)
+useIntervalFn(load, REFRESH_MS)
+const visibility = useDocumentVisibility()
+watch(visibility, v => v === 'visible' && load())
 </script>
 
 <template>
   <SouqAsidePanel
     v-if="tags.length"
-    v-model:expanded="expanded"
     :title="$t('souq.aside.discover')"
-    :more="tags.length > SHOWN"
+    more
+    :more-to="moreTo"
     data-testid="aside-discover"
   >
     <ul mt-1 flex="~ col">
