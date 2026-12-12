@@ -13,7 +13,8 @@ router.afterEach(() => {
 <template>
   <!-- SUQ: the mark and the name moved to the top bar (NavHeader); the back button stays -->
   <div flex justify-end sticky top-0 bg-base z-1 :class="back && back !== '/' ? 'py-2' : ''">
-    <div hidden xl:flex items-center me-6 gap-1>
+    <!-- SUQ: takes no room when there is nowhere to go back to, so the Rivage menu starts at the top -->
+    <div hidden items-center me-6 gap-1 :class="back && back !== '/' ? 'xl:flex' : ''">
       <CommonTooltip :content="$t('nav.back')" :distance="0">
         <button
           type="button"

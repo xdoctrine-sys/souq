@@ -21,14 +21,14 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
   <NavHeader />
   <div h-full xl:ps-72 :data-mode="isHydrated && isGrayscale ? 'grayscale' : ''">
     <main flex w-full mxa lg:max-w-80rem xl:justify-center>
-      <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-72 zen-hide" hidden sm:flex justify-end relative xl:fixed xl:top-14 xl:inset-is-0 xl:z-10 xl:h="[calc(100dvh-3.5rem)]" xl:border-e border-base bg-base>
+      <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-72 zen-hide" hidden sm:flex justify-end relative xl:fixed xl:top-14 xl:inset-is-0 xl:z-10 xl:h="[calc(100dvh-3.5rem)]" bg-base>
         <div sticky top-14 w-20 xl:w-full h="[calc(100dvh-3.5rem)]" flex="~ col" lt-xl-items-center>
           <slot name="left">
             <div flex="~ col" overflow-y-auto scrollbar-hide justify-between h-full max-w-full overflow-x-hidden>
               <NavTitle />
               <NavSide command />
               <div flex-auto />
-              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base xl:border="t base">
+              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base :class="currentUser ? 'xl:border-t xl:border-base' : ''">
                 <div hidden xl:block>
                   <UserSignInEntry v-if="!currentUser" />
                 </div>
