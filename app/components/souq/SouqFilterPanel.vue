@@ -127,7 +127,7 @@ function setSort(value: string) {
       >
         <span i-ri:equalizer-line />
         {{ t('souq.browse.filters.title') }}
-        <span v-if="activeCount" rounded-full bg-primary text-inverted text-xs px1.5 min-w-5 text-center>{{ activeCount }}</span>
+        <span v-if="activeCount" rounded-full bg-primary text-on-primary text-xs px1.5 min-w-5 text-center>{{ activeCount }}</span>
       </button>
       <label flex="~ gap2" items-center text-sm text-secondary ms-auto>
         {{ t('souq.browse.filters.sort') }}

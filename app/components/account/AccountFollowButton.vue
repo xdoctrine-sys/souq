@@ -70,7 +70,7 @@ const buttonStyle = computed(() => {
     return 'text-base border-base'
 
   // If not following, use a button style
-  return 'text-inverted bg-primary border-primary'
+  return 'text-on-primary bg-primary border-primary'
 })
 
 // SUQ compact pill: shown signed out too (a click asks to sign in, like the

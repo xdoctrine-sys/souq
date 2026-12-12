@@ -18,7 +18,7 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
         </i18n-t>
       </p>
       <div flex="~ row wrap gap2">
-        <button btn-solid rounded-3 text-sm px3 py1 @click="acceptSuggestion()">
+        <button btn-solid text-sm px3 py1 @click="acceptSuggestion()">
           {{ $t('souq.region.use', [suggestedCountryName]) }}
         </button>
         <button btn-text text-sm px3 py1 @click="dismissSuggestion()">
@@ -36,7 +36,7 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
     </p>
     <button
       v-if="singleInstanceServer"
-      flex="~ row" gap-x-2 items-center justify-center btn-solid text-center rounded-3
+      flex="~ row" gap-x-2 items-center justify-center btn-solid text-center
       :disabled="busy"
       @click="oauth()"
     >
@@ -46,7 +46,7 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
       <span v-else aria-hidden="true" block i-ri:login-circle-line class="rtl-flip" />
       {{ $t('action.sign_in') }}
     </button>
-    <button v-else btn-solid rounded-3 text-center mt-2 select-none @click="openSigninDialog()">
+    <button v-else btn-solid text-center mt-2 select-none @click="openSigninDialog()">
       {{ $t('action.sign_in') }}
     </button>
   </div>
