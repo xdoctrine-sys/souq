@@ -14,8 +14,12 @@ const { card, smallPictureOnly } = defineProps<{
 const ogImageWidth = 400
 
 const alt = computed(() => `${card.title} - ${card.title}`)
+// SUQ: the Rivage post column draws a link as a bordered row, thumbnail at the end
+const feed = useStatusFeedLayout()
+
 const isSquare = computed(() => (
-  smallPictureOnly
+  feed.value
+  || smallPictureOnly
   || !card.image
   || card.width === card.height
   || Number(card.width || 0) < ogImageWidth
@@ -50,6 +54,7 @@ function loadAttachment() {
       'flex flex-col': isSquare,
       'p-4': root,
       'rounded-lg': !root,
+      'status-feed-link': feed,
     }"
     target="_blank"
     external
@@ -61,6 +66,7 @@ function loadAttachment() {
         flex flex-col
         display-block of-hidden
         :class="{
+          'status-feed-link-thumb': feed,
           'sm:(min-w-32 w-32 h-32) min-w-24 w-24 h-24': isSquare,
           'w-full aspect-[1.91]': !isSquare,
           'rounded-lg': root,
@@ -108,7 +114,7 @@ function loadAttachment() {
         <div :class="cardTypeIconMap[card.type]" w="30%" h="30%" text-secondary />
       </div>
       <!-- description -->
-      <StatusPreviewCardInfo :p="isSquare ? 'x-4' : '4'" :root="root" :card="card" :provider="providerName" />
+      <StatusPreviewCardInfo :class="{ 'status-feed-link-info': feed }" :p="isSquare ? 'x-4' : '4'" :root="root" :card="card" :provider="providerName" />
     </div>
     <StatusPreviewCardMoreFromAuthor
       v-if="card?.authors?.[0]?.account"

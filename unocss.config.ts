@@ -10,6 +10,7 @@ import {
   transformerDirectives,
   transformerVariantGroup,
 } from 'unocss'
+import { rivageIcons } from './config/rivage-icons'
 
 export default defineConfig({
   shortcuts: [
@@ -81,6 +82,9 @@ export default defineConfig({
     presetAttributify(),
     presetIcons({
       scale: 1.2,
+      collections: {
+        rivage: rivageIcons,
+      },
       extraProperties: {
         'color': 'inherit',
         // Avoid crushing of icons in crowded situations

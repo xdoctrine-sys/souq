@@ -2,11 +2,13 @@
 import type { mastodon } from 'masto'
 import { toggleFollowAccount, useRelationship } from '~/composables/masto/relationship'
 
-const { account, context, command, ...props } = defineProps<{
+const { account, context, command, compact = false, ...props } = defineProps<{
   account: mastodon.v1.Account
   relationship?: mastodon.v1.Relationship
   context?: 'followedBy' | 'following'
   command?: boolean
+  /** SUQ: the Rivage post column's small white "Join" pill */
+  compact?: boolean
 }>()
 
 const { t } = useI18n()
@@ -70,11 +72,50 @@ const buttonStyle = computed(() => {
   // If not following, use a button style
   return 'text-inverted bg-primary border-primary'
 })
+
+// SUQ compact pill: shown signed out too (a click asks to sign in, like the
+// other post actions); hidden on one's own posts.
+const showCompact = computed(() => compact && !isSelf.value)
+const compactJoined = computed(() => !!(relationship.value?.following || relationship.value?.requested || relationship.value?.blocking || relationship.value?.muting))
+const compactLabel = computed(() => {
+  const rel = relationship.value
+  if (rel?.blocking)
+    return t('account.blocking')
+  if (rel?.muting)
+    return t('account.muting')
+  if (rel?.following)
+    return t('souq.feed.joined')
+  if (rel?.requested)
+    return t('account.follow_requested')
+  return t('souq.feed.join')
+})
+
+function compactClick() {
+  if (!checkLogin() || !relationship.value)
+    return
+  if (relationship.value.blocking)
+    unblock()
+  else if (relationship.value.muting)
+    unmute()
+  else
+    toggleFollowAccount(relationship.value, account)
+}
 </script>
 
 <template>
   <button
-    v-if="enable"
+    v-if="showCompact"
+    type="button"
+    h-6 shrink-0 rounded-full px-2.5 text-12px font-semibold transition-colors
+    :class="compactJoined ? 'bg-chip text-secondary hover:bg-active' : 'bg-white text-[#1a1a1b] hover:brightness-95'"
+    :aria-pressed="compactJoined"
+    data-testid="status-feed-join"
+    @click="compactClick"
+  >
+    {{ compactLabel }}
+  </button>
+  <button
+    v-else-if="enable && !compact"
     gap-1 items-center group
     border-1
     rounded-full flex="~ gap2 center" font-500 min-w-30 h-fit px3 py1

@@ -18,6 +18,8 @@ const { status, own = undefined } = defineProps<{
 }>()
 
 const { t, locale } = useI18n()
+// SUQ feed: the listing title already heads the post (StatusCard)
+const feed = useStatusFeedLayout()
 const { client } = useMasto()
 
 // The answer of a renewal replaces the listing of the status until the
@@ -132,7 +134,7 @@ const attributes = computed(() => {
 <template>
   <div v-if="visible && listing" class="souq-listing-card" :data-state="listing.state">
     <div class="souq-listing-card-head">
-      <span class="souq-listing-card-title">{{ listing.title }}</span>
+      <span v-if="!feed" class="souq-listing-card-title">{{ listing.title }}</span>
       <span v-if="stateLabel" class="souq-listing-card-state">{{ stateLabel }}</span>
     </div>
 

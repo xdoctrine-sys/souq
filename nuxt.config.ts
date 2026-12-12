@@ -74,6 +74,7 @@ export default defineNuxtConfig({
     '~/styles/scrollbars.css',
     '~/styles/tiptap.css',
     '~/styles/dropdown.css',
+    '~/styles/status-feed.css',
   ],
   alias: {
     'change-case': 'scule',

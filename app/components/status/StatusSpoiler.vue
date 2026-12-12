@@ -22,6 +22,9 @@ const toggleContent = useToggle(showContent)
 watchEffect(() => {
   showContent.value = expandSpoilers.value ? true : !hideContent
 })
+// SUQ: the Rivage post column shows hidden content as one sunken bar (template HiddenCard)
+const feed = useStatusFeedLayout()
+
 function getToggleText() {
   if (sensitiveNonSpoiler)
     return 'status.spoiler_media_hidden'
@@ -30,7 +33,19 @@ function getToggleText() {
 </script>
 
 <template>
-  <div v-if="hideContent" flex flex-col items-start>
+  <button
+    v-if="hideContent && feed"
+    type="button"
+    flex w-full items-center gap-2 rounded-2 bg-sunken px-3 py-2 text-start text-12px text-secondary
+    data-testid="status-feed-hidden"
+    :aria-expanded="showContent"
+    @click="toggleContent()"
+  >
+    <span i-rivage:eye-off text-16px shrink-0 aria-hidden="true" />
+    <span class="content-rich" min-w-0 flex-1><slot name="spoiler" /></span>
+    <span shrink-0 ws-nowrap>{{ showContent ? $t('status.spoiler_show_less') : $t(getToggleText()) }}</span>
+  </button>
+  <div v-else-if="hideContent" flex flex-col items-start>
     <div class="content-rich" p="x-4 b-2.5" text-center text-secondary w-full border="~ base" border-0 border-b-dotted border-b-3 mt-2>
       <slot name="spoiler" />
     </div>

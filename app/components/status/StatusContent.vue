@@ -11,6 +11,8 @@ const { status, context } = defineProps<{
 }>()
 
 const isDM = computed(() => status.visibility === 'direct')
+// SUQ feed: no avatar column, so a DM bubble keeps inside the card
+const feed = useStatusFeedLayout()
 const isDetails = computed(() => context === 'details')
 
 // Content Filter logic
@@ -38,8 +40,9 @@ const allowEmbeddedMedia = computed(() => status.card?.html && embeddedMediaPref
   <div
     space-y-3
     :class="{
-      'py2 px3.5 bg-dm rounded-4 me--1': isDM,
-      'ms--3.5 mt--1 ms--1': isDM && context !== 'details',
+      'py2 px3.5 bg-dm rounded-4': isDM,
+      'me--1': isDM && !feed,
+      'ms--3.5 mt--1 ms--1': isDM && context !== 'details' && !feed,
     }"
   >
     <StatusBody v-if="(!isFiltered && isSensitiveNonSpoiler) || hideAllMedia" :status="status" :newer="newer" :with-action="!isDetails" :is-nested="isNested" :class="isDetails ? 'text-xl' : ''" />

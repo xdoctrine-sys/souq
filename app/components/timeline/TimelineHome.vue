@@ -29,6 +29,6 @@ if (currentUser.value !== undefined) {
   <div>
     <PublishWidgetList draft-key="home" />
     <div h="1px" w-auto bg-border mb-3 />
-    <TimelinePaginator :followed-tags="followedTags" v-bind="{ paginator, stream }" :preprocess="preprocess" context="home" />
+    <TimelineFeed :followed-tags="followedTags" v-bind="{ paginator, stream }" :preprocess="preprocess" context="home" />
   </div>
 </template>
