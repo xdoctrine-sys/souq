@@ -1,50 +1,75 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
+import type { SouqCategoryNode } from '~/types/souq'
+import { souqDisplayName } from '~/composables/souq/listing'
+import { souqBrowsePath, useSouqTaxonomy } from '~/composables/souq/taxonomy'
 
 /**
- * Rivage right column, "Discover": the server's trending hashtags (Mastodon ranks them
- * from recent use across the server), four shown, "See more" opening Explore › Hashtags.
- * Fetched again every few minutes and when the tab comes back into view.
+ * Rivage right column, "Discover": the SUQ categories of the server, written
+ * q/<Category> (q for Qatar), each opening its category page. Categories whose
+ * hashtag is trending on the server right now come first. "See more" opens the
+ * markets. Trends are fetched again every few minutes and when the tab comes back.
  */
 const SHOWN = 4
 const REFRESH_MS = 5 * 60 * 1000
+const NOT_ALNUM = /[^\p{L}\p{N}]/gu
 
 const { client } = useMasto()
+const { locale } = useI18n()
+const { taxonomy } = useSouqTaxonomy()
 
-const tags = ref<mastodon.v1.Tag[]>([])
-const rows = computed(() => tags.value.slice(0, SHOWN))
-const moreTo = computed(() => `/${currentServer.value}/explore/tags`)
+const trending = ref<string[]>([])
 
-async function load() {
+const normalize = (s: string) => s.toLowerCase().replace(NOT_ALNUM, '')
+
+const rows = computed(() => {
+  const categories: SouqCategoryNode[] = taxonomy.value?.categories ?? []
+  const rank = (c: SouqCategoryNode) => {
+    const i = trending.value.indexOf(normalize(c.code))
+    return i === -1 ? Number.POSITIVE_INFINITY : i
+  }
+  return Array.from(categories, (c, i) => ({ c, i, r: rank(c) }))
+    .sort((a, b) => a.r - b.r || a.i - b.i)
+    .slice(0, SHOWN)
+    .map(({ c }) => ({
+      code: c.code,
+      name: souqDisplayName(c, locale.value) ?? c.code,
+      to: souqBrowsePath(`/categories/${encodeURIComponent(c.code)}`),
+    }))
+})
+const moreTo = computed(() => souqBrowsePath('/markets'))
+
+async function loadTrends() {
   try {
-    tags.value = await client.value.v1.trends.tags.list({ limit: SHOWN })
+    const tags: mastodon.v1.Tag[] = await client.value.v1.trends.tags.list({ limit: 20 })
+    trending.value = tags.map(t => normalize(t.name))
   }
   catch {
-    // keep what is already shown
+    // keep the last ranking
   }
 }
 
-onMounted(load)
-useIntervalFn(load, REFRESH_MS)
+onMounted(loadTrends)
+useIntervalFn(loadTrends, REFRESH_MS)
 const visibility = useDocumentVisibility()
-watch(visibility, v => v === 'visible' && load())
+watch(visibility, v => v === 'visible' && loadTrends())
 </script>
 
 <template>
   <SouqAsidePanel
-    v-if="tags.length"
+    v-if="rows.length"
     :title="$t('souq.aside.discover')"
     more
     :more-to="moreTo"
     data-testid="aside-discover"
   >
     <ul mt-1 flex="~ col">
-      <li v-for="tag in rows" :key="tag.name">
-        <NuxtLink :to="getTagRoute(tag.name)" flex items-center gap-2 rounded-md py-1 text-14px leading-5 text-soft hover:bg-active>
+      <li v-for="row in rows" :key="row.code">
+        <NuxtLink :to="row.to" flex items-center gap-2 rounded-md py-1 text-14px leading-5 text-soft hover:bg-active>
           <span flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-chip text-11px font-semibold text-base aria-hidden="true">
-            {{ tag.name.charAt(0).toUpperCase() }}
+            {{ row.name.charAt(0).toUpperCase() }}
           </span>
-          <span truncate>#{{ tag.name }}</span>
+          <span truncate>q/{{ row.name }}</span>
         </NuxtLink>
       </li>
     </ul>
