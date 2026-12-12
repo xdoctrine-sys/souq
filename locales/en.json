@@ -786,7 +786,36 @@
       "use": "Use the {0} server"
     },
     "stories": {
-      "title": "Stories"
+      "change_video": "Choose another video",
+      "create": "Create a story",
+      "empty": "No stories right now. Be the first to share one!",
+      "error_horizontal": "The video must be vertical (taller than wide).",
+      "error_not_video": "This file is not a video.",
+      "error_publish": "The story could not be published.",
+      "error_too_big": "This video is too large.",
+      "error_too_long": "The video must last at most {0} seconds.",
+      "error_upload": "The video could not be uploaded.",
+      "form_hint": "One vertical video of at most {0} seconds. Your story shows in Stories for a limited time, then stays on your profile.",
+      "load_error": "The stories could not be loaded.",
+      "mute": "Mute",
+      "next": "Next story",
+      "open_post": "Open the post",
+      "pause": "Pause",
+      "pick_video": "Choose a video",
+      "pinned": "Pinned",
+      "play": "Play",
+      "previous": "Previous story",
+      "progress": "Video progress",
+      "publish": "Publish the story",
+      "publishing": "Publishing…",
+      "see_all": "See all",
+      "speed": "Playback speed",
+      "text": "Text",
+      "text_placeholder": "Say something about your video",
+      "title": "Stories",
+      "unmute": "Turn the sound on",
+      "uploading": "Uploading and converting the video…",
+      "video": "Story video"
     }
   },
   "state": {

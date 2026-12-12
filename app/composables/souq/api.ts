@@ -29,6 +29,17 @@ interface SouqRestApi {
     $select: (id: string) => { renew: { create: () => Promise<mastodon.v1.Status> } }
   }
   accounts: { $select: (id: string) => { listings: { list: (query: string) => SouqStatusPaginator } } }
+  stories: {
+    list: () => SouqStatusPaginator
+    create: (body: SouqStoryRequest) => Promise<mastodon.v1.Status>
+  }
+}
+
+/** Body of `POST /api/v1/souq/stories`: one processed vertical video, public. */
+export interface SouqStoryRequest {
+  status?: string
+  media_ids: string[]
+  language?: string
 }
 
 function souqApi(client: mastodon.rest.Client): SouqRestApi {
@@ -87,6 +98,16 @@ export function souqFeedPaginator(client: mastodon.rest.Client, scope: { market?
     ? api.categories.$select(encodeURIComponent(scope.category))
     : api.markets.$select(encodeURIComponent(scope.market ?? ''))
   return owner.feed.list()
+}
+
+/** Stories feed: recent stories of this server, newest first (`max_id` pagination). */
+export function souqStoriesPaginator(client: mastodon.rest.Client): SouqStatusPaginator {
+  return souqApi(client).stories.list()
+}
+
+/** Publishes a story; answers the full status with `souq_story`. */
+export function createSouqStory(client: mastodon.rest.Client, body: SouqStoryRequest): Promise<mastodon.v1.Status> {
+  return souqApi(client).stories.create(body)
 }
 
 export function isSouqNotFound(error: unknown): boolean {
