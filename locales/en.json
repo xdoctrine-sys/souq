@@ -746,6 +746,18 @@
       "sold": "Sold",
       "title": "My listings"
     },
+    "nav": {
+      "live": "LIVE",
+      "more": "More",
+      "signup": {
+        "apple": "Continue with Apple",
+        "email": "Use an email address",
+        "fine": "By continuing, you agree to our User Agreement and acknowledge that you understand our Privacy Policy.",
+        "google": "Continue with Google",
+        "title": "Join the most authentic place on the web"
+      },
+      "title": "Navigation"
+    },
     "publish": {
       "action": "Publish a listing",
       "amount": "Amount",

@@ -6,10 +6,13 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
 </script>
 
 <template>
-  <div p8 lg:flex="~ col gap2" hidden>
+  <!-- SUQ: the Rivage sign-up card (bordered, centred title, three white pills, legal line).
+       Google and Apple are not offered by Mastodon yet ("Coming soon"); the e-mail pill opens
+       the existing sign-in. The country suggestion and the "public data" line stay. -->
+  <div px-1 pb-2 lg:flex="~ col gap2" hidden>
     <div
       v-if="isHydrated && showSuggestion && suggestedCountryName"
-      flex="~ col gap2" p3 mb2 bg-card border="~ base" rounded-3
+      flex="~ col gap2" p3 bg-card border="~ base" rounded-3
       role="status"
     >
       <p text-sm>
@@ -26,28 +29,47 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
         </button>
       </div>
     </div>
-    <p v-if="isHydrated" text-sm>
-      <i18n-t keypath="user.sign_in_notice_title">
-        <strong>{{ serverLabel }}</strong>
-      </i18n-t>
-    </p>
-    <p text-sm text-secondary>
-      {{ $t(singleInstanceServer ? 'user.single_instance_sign_in_desc' : 'user.sign_in_desc') }}
-    </p>
-    <button
-      v-if="singleInstanceServer"
-      flex="~ row" gap-x-2 items-center justify-center btn-solid text-center
-      :disabled="busy"
-      @click="oauth()"
-    >
-      <span v-if="busy" aria-hidden="true" block animate animate-spin preserve-3d class="rtl-flip">
-        <span block i-ri:loader-2-fill aria-hidden="true" />
-      </span>
-      <span v-else aria-hidden="true" block i-ri:login-circle-line class="rtl-flip" />
-      {{ $t('action.sign_in') }}
-    </button>
-    <button v-else btn-solid text-center mt-2 select-none @click="openSigninDialog()">
-      {{ $t('action.sign_in') }}
-    </button>
+
+    <div rounded-4 border="~ base" bg-raised p-4 data-testid="nav-side-signup">
+      <p text-center text-14px leading-5 font-semibold text-base>
+        {{ $t('souq.nav.signup.title') }}
+      </p>
+      <div mt-3 flex="~ col gap-2">
+        <SouqSoon>
+          <button type="button" class="nav-side-signup-pill" w-full>
+            <span i-ri:checkbox-blank-circle-line text-16px aria-hidden="true" />
+            {{ $t('souq.nav.signup.google') }}
+          </button>
+        </SouqSoon>
+        <SouqSoon>
+          <button type="button" class="nav-side-signup-pill" w-full>
+            <span i-ri:checkbox-blank-circle-line text-16px aria-hidden="true" />
+            {{ $t('souq.nav.signup.apple') }}
+          </button>
+        </SouqSoon>
+        <button
+          type="button" class="nav-side-signup-pill"
+          :disabled="busy"
+          @click="singleInstanceServer ? oauth() : openSigninDialog()"
+        >
+          <span v-if="busy" aria-hidden="true" block animate animate-spin preserve-3d i-ri:loader-2-fill />
+          {{ $t('souq.nav.signup.email') }}
+        </button>
+      </div>
+      <p mt-3 text-11px leading-4 text-secondary>
+        {{ $t('souq.nav.signup.fine') }}
+      </p>
+      <p v-if="isHydrated" mt-2 text-11px leading-4 text-secondary>
+        <i18n-t keypath="user.sign_in_notice_title">
+          <strong>{{ serverLabel }}</strong>
+        </i18n-t>
+      </p>
+    </div>
   </div>
 </template>
+
+<style scoped>
+.nav-side-signup-pill {
+  --at-apply: flex h-9 items-center justify-center gap-2 rounded-full border border-base bg-white text-12px font-semibold text-[#1a1a1b] select-none hover:brightness-95;
+}
+</style>

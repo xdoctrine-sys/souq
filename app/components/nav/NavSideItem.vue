@@ -1,8 +1,12 @@
 <script setup lang="ts">
+// SUQ: the row template makes this a multi-root component, so attributes (e.g. xl:hidden) are passed on by hand
+defineOptions({ inheritAttrs: false })
+
 const { text, icon, to, userOnly = false, command } = defineProps<{
   text?: string
   icon: string
-  to: string | Record<string, string>
+  /** SUQ: without a target the entry is a Rivage entry SUQ does not offer yet (LIVE): a click says "Coming soon". */
+  to?: string | Record<string, string>
   userOnly?: boolean
   command?: boolean
 }>()
@@ -14,25 +18,29 @@ defineSlots<{
 
 const router = useRouter()
 
+const [DefineRow, ReuseRow] = createReusableTemplate()
+
 useCommand({
   scope: 'Navigation',
 
-  name: () => text ?? (typeof to === 'string' ? to as string : to.name),
+  name: () => text ?? (typeof to === 'string' ? to as string : to?.name ?? ''),
   icon: () => icon,
-  visible: () => command,
+  visible: () => command && !!to,
 
   onActivate() {
-    router.push(to)
+    if (to)
+      router.push(to)
   },
 })
 
-const activeClass = ref('text-primary')
+// SUQ: `nav-side-active` lets the wide Rivage menu draw the current entry on grey instead of orange
+const activeClass = ref('text-primary nav-side-active')
 onHydrated(async () => {
   // TODO: force NuxtLink to reevaluate, we now we are in this route though, so we should force it to active
   // we don't have currentServer defined until later
   activeClass.value = ''
   await nextTick()
-  activeClass.value = 'text-primary'
+  activeClass.value = 'text-primary nav-side-active'
 })
 
 // Optimize rendering for the common case of being logged in, only show visual feedback for disabled user-only items
@@ -42,20 +50,13 @@ const noUserVisual = computed(() => isHydrated.value && userOnly && !currentUser
 </script>
 
 <template>
-  <NuxtLink
-    :to="to"
-    :disabled="noUserDisable"
-    :class="noUserVisual ? 'op25 pointer-events-none ' : ''"
-    :active-class="activeClass"
-    group focus:outline-none disabled:pointer-events-none
-    :tabindex="noUserDisable ? -1 : undefined"
-    @click="$scrollToTop"
-  >
+  <!-- SUQ: one row markup, used by the link and by the "Coming soon" entry -->
+  <DefineRow>
     <CommonTooltip :disabled="!isMediumOrLargeScreen" :content="text" placement="right">
       <div
         class="item"
         flex items-center gap4
-        xl="ml0 mr5 px5 w-auto"
+        xl="ml0 mr5 px5 w-auto nav-side-row"
         :class="isSmallScreen
           ? `
             w-full
@@ -79,7 +80,25 @@ const noUserVisual = computed(() => isHydrated.value && userOnly && !currentUser
         </slot>
       </div>
     </CommonTooltip>
+  </DefineRow>
+  <NuxtLink
+    v-if="to"
+    v-bind="$attrs"
+    :to="to"
+    :disabled="noUserDisable"
+    :class="noUserVisual ? 'op25 pointer-events-none ' : ''"
+    :active-class="activeClass"
+    group focus:outline-none disabled:pointer-events-none
+    :tabindex="noUserDisable ? -1 : undefined"
+    @click="$scrollToTop"
+  >
+    <ReuseRow />
   </NuxtLink>
+  <SouqSoon v-else v-bind="$attrs">
+    <button type="button" group focus:outline-none w-full text-start>
+      <ReuseRow />
+    </button>
+  </SouqSoon>
 </template>
 
 <style scoped>
@@ -103,6 +122,29 @@ const noUserVisual = computed(() => isHydrated.value && userOnly && !currentUser
     .item {
       padding-top: 0.05rem;
       padding-bottom: 0.05rem;
+    }
+  }
+  /* SUQ: wide screens use the Rivage menu rows: 40px tall, 20px icon, 14px grey text,
+     the current entry semi-bold on grey (not orange) */
+  @media screen and ( min-width: 1280px ) {
+    .item {
+      height: 2.5rem;
+      width: 100%;
+      margin: 0;
+      padding: 0 0.5rem;
+      gap: 0.5rem;
+      border-radius: 0.375rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: var(--c-text-soft);
+    }
+    .item :deep(> div:first-child) {
+      font-size: 1.25rem;
+    }
+    .nav-side-active .item {
+      background: var(--c-bg-active);
+      color: var(--c-text-base);
+      font-weight: 600;
     }
   }
 </style>
