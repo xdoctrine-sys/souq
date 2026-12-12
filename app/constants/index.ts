@@ -41,9 +41,10 @@ export const NOTIFICATION_FILTER_TYPES: mastodon.v1.NotificationType[] = [
 ]
 
 export const THEME_COLORS = {
-  defaultTheme: '#cc7d24',
-  themeDark: '#111111',
-  themeLight: '#fafafa',
-  backgroundDark: '#fafafa',
-  backgroundLight: '#111111',
+  // SUQ: Rivage template palette (accent and page backgrounds)
+  defaultTheme: '#ff4500',
+  themeDark: '#0f1112',
+  themeLight: '#ffffff',
+  backgroundDark: '#ffffff',
+  backgroundLight: '#0f1112',
 } as const

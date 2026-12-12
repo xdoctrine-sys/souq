@@ -1,5 +1,21 @@
 [
   [
+    "#ff4500",
+    {
+      "--theme-color-name": "#ff4500",
+      "--c-primary": "rgb(var(--rgb-primary))",
+      "--c-primary-active": "#e12500",
+      "--c-primary-light": "#ff450080",
+      "--c-primary-fade": "#f93f001a",
+      "--rgb-primary": "255, 69, 0",
+      "--c-dark-primary": "rgb(var(--rgb-dark-primary))",
+      "--c-dark-primary-active": "#e12d00",
+      "--c-dark-primary-light": "#ff4b0880",
+      "--c-dark-primary-fade": "#f945001a",
+      "--rgb-dark-primary": "255, 69, 0"
+    }
+  ],
+  [
     "#cc7d24",
     {
       "--theme-color-name": "#cc7d24",

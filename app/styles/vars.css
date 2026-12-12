@@ -1,23 +1,30 @@
 :root, :root::selection {
-  --c-border: #eee;
+  /* SUQ: neutrals from the Rivage template (light swap) */
+  --c-border: #d2dadd;
+  --c-border-soft: #e5eaec;
   --c-border-dark: #dccfcf;
   --c-border-code: #ddd;
   --c-danger: #FF3C1B;
   --c-danger-active: #B50900;
 
-  --rgb-bg-base: 250, 250, 250;
+  --rgb-bg-base: 255, 255, 255;
 
   --c-bg-base: rgb(var(--rgb-bg-base));
 
-  --c-bg-active: #f2f2f2;
+  --c-bg-active: #eef1f3;
   --c-bg-card: #00000006;
+  /* Rivage: a post's own surface (sunken) and the white/grey chip of a button */
+  --c-bg-sunken: #f6f8f9;
+  --c-bg-raised: #ffffff;
+  --c-bg-chip: #ffffff;
   --c-bg-code: #00000006;
   --c-bg-selection: #8885;
   --c-bg-dm: #f1e8e6;
 
-  --c-text-base: #232323;
+  --c-text-base: #0f1a1c;
+  --c-text-soft: #2a3c42;
   --c-text-code: #63470c;
-  --c-text-secondary: #686868;
+  --c-text-secondary: #576f76;
   --c-text-secondary-light: #919191;
 
   --c-bg-btn-disabled: #a1a1a1;
@@ -27,6 +34,10 @@
   --c-success: #67C23A;
   --c-warning: #E6A23C;
   --c-error: #F56C6C;
+
+  /* Rivage: link list blue and the downvote purple */
+  --c-link: #7aa7d8;
+  --c-downvote: #6a5acd;
 }
 
 .dark {
@@ -37,22 +48,30 @@
   --c-danger: #FF2810;
   --c-danger-active: #E02F00;
 
-  --c-border: #222;
+  /* SUQ: neutrals from the Rivage template (dark, the default) */
+  --c-border: #262829;
+  --c-border-soft: #1b1d1e;
   --c-border-code: #333;
   --c-border-dark: #545251;
 
-  --rgb-bg-base: 17, 17, 17;
+  --rgb-bg-base: 15, 17, 18;
 
-  --c-bg-active: #191919;
+  --c-bg-active: #181a1b;
   --c-bg-card: #ffffff06;
+  --c-bg-sunken: #0c0e10;
+  --c-bg-raised: #101213;
+  --c-bg-chip: #181a1b;
   --c-bg-code: #ffffff06;
   --c-bg-dm: #0a2f35;
 
-  --c-text-base: #f3f3f3;
+  --c-text-base: #d7dadc;
+  --c-text-soft: #b8bbbd;
   --c-text-code: #ecd88e;
-  --c-text-secondary: #888;
+  --c-text-secondary: #8a8f92;
   --c-text-secondary-light: #686868;
 
   --c-bg-btn-disabled: #2a2a2a;
   --c-text-btn-disabled: #919191;
+
+  --c-downvote: #9d8dfb;
 }

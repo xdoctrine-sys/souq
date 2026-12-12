@@ -19,6 +19,7 @@ export default defineConfig({
       'border-strong': 'border-$c-text-base',
       'border-bg-base': 'border-$c-bg-base',
       'border-primary-light': 'border-$c-primary-light',
+      'border-soft': 'border-$c-border-soft',
 
       // background
       'bg-base': 'bg-$c-bg-base',
@@ -31,6 +32,10 @@ export default defineConfig({
       'bg-card': 'bg-$c-bg-card',
       'bg-code': 'bg-$c-bg-code',
       'bg-dm': 'bg-$c-bg-dm',
+      // SUQ (Rivage template)
+      'bg-sunken': 'bg-$c-bg-sunken',
+      'bg-raised': 'bg-$c-bg-raised',
+      'bg-chip': 'bg-$c-bg-chip',
 
       // text colors
       'text-base': 'text-$c-text-base',
@@ -38,6 +43,9 @@ export default defineConfig({
       'text-inverted': 'text-$c-bg-base',
       'text-secondary': 'text-$c-text-secondary',
       'text-secondary-light': 'text-$c-text-secondary-light',
+      'text-soft': 'text-$c-text-soft',
+      'text-link-blue': 'text-$c-link',
+      'text-downvote': 'text-$c-downvote',
 
       // buttons
       'btn-base': 'cursor-pointer disabled:pointer-events-none disabled:bg-$c-bg-btn-disabled disabled:text-$c-text-btn-disabled',
