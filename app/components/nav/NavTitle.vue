@@ -1,13 +1,6 @@
 <script setup lang="ts">
-const { env } = useBuildInfo()
 const router = useRouter()
 const back = ref<any>('')
-
-const nuxtApp = useNuxtApp()
-
-function onClickLogo() {
-  nuxtApp.hooks.callHook('elk-logo:click')
-}
 
 onMounted(() => {
   back.value = router.options.history.state.back
@@ -18,22 +11,9 @@ router.afterEach(() => {
 </script>
 
 <template>
-  <div flex justify-between sticky top-0 bg-base z-1 py-4>
-    <NuxtLink
-      flex items-end gap-3
-      py2 px-5
-      text-2xl
-      select-none
-      focus-visible:ring="2 current"
-      to="/home"
-      @click.prevent="onClickLogo"
-    >
-      <NavLogo shrink-0 aspect="1/1" sm:h-8 xl:h-10 class="rtl-flip" />
-      <div v-show="isHydrated" hidden xl:block text-secondary>
-        {{ $t('app_name') }} <sup v-if="env !== 'release'" text-sm italic mt-1>{{ env }}</sup>
-      </div>
-    </NuxtLink>
-    <div hidden xl:flex items-center me-6 mt-2 gap-1>
+  <!-- SUQ: the mark and the name moved to the top bar (NavHeader); the back button stays -->
+  <div flex justify-end sticky top-0 bg-base z-1 :class="back && back !== '/' ? 'py-2' : ''">
+    <div hidden xl:flex items-center me-6 gap-1>
       <CommonTooltip :content="$t('nav.back')" :distance="0">
         <button
           type="button"

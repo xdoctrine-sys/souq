@@ -17,10 +17,12 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
 
 <template>
   <!-- SUQ: on wide screens the left sidebar is pinned to the window edge, full height (SUQ mockup, ben 2026-12-11) -->
+  <!-- SUQ: the Rivage top bar (3.5rem) sits above the three columns, so they stick below it -->
+  <NavHeader />
   <div h-full xl:ps-72 :data-mode="isHydrated && isGrayscale ? 'grayscale' : ''">
     <main flex w-full mxa lg:max-w-80rem xl:justify-center>
-      <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-72 zen-hide" hidden sm:flex justify-end relative xl:fixed xl:top-0 xl:inset-is-0 xl:z-10 xl:h-100dvh xl:border-e border-base bg-base>
-        <div sticky top-0 w-20 xl:w-full h-100dvh flex="~ col" lt-xl-items-center>
+      <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-72 zen-hide" hidden sm:flex justify-end relative xl:fixed xl:top-14 xl:inset-is-0 xl:z-10 xl:h="[calc(100dvh-3.5rem)]" xl:border-e border-base bg-base>
+        <div sticky top-14 w-20 xl:w-full h="[calc(100dvh-3.5rem)]" flex="~ col" lt-xl-items-center>
           <slot name="left">
             <div flex="~ col" overflow-y-auto scrollbar-hide justify-between h-full max-w-full overflow-x-hidden>
               <NavTitle />
@@ -63,9 +65,9 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
         </div>
       </div>
       <aside v-if="isHydrated && !wideLayout" class="hidden lg:w-1/5 xl:w-1/4 sm:none xl:block zen-hide">
-        <div sticky top-0 h-100dvh flex="~ col" gap-2 py3 ms-2>
+        <div sticky top-14 h="[calc(100dvh-3.5rem)]" flex="~ col" gap-2 py3 ms-2>
           <slot name="right">
-            <SearchWidget mt-4 mx-1 hidden xl:block />
+            <!-- SUQ: the search field lives in the top bar now -->
 
             <!-- server info -->
             <div v-if="!currentUser && instance" grid gap-3 m3>

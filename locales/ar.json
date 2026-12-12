@@ -616,6 +616,11 @@
       "sort_by": "ترتيب حسب",
       "upvote": "تصويت مؤيد"
     },
+    "header": {
+      "get_app": "احصل على التطبيق",
+      "more": "خيارات أخرى",
+      "search": "ابحث في SŨQ"
+    },
     "listing": {
       "category_unknown": "غير مصنف",
       "location_unknown": "موقع غير معروف",

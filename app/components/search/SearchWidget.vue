@@ -1,4 +1,9 @@
 <script setup lang="ts">
+const { header = false } = defineProps<{
+  /** SUQ: the Rivage top bar's field (sunken pill, the app's mark at its end) */
+  header?: boolean
+}>()
+
 const query = ref('')
 const { accounts, hashtags, loading, statuses } = useSearch(query)
 const index = ref(0)
@@ -64,8 +69,14 @@ function activate() {
 
 <template>
   <div ref="el" relative group>
-    <div bg-base border="~ base" h10 ps-4 pe-1 rounded-3 flex="~ row" items-center relative focus-within:box-shadow-outline>
-      <div i-ri:search-2-line pointer-events-none text-secondary mt="1px" class="rtl-flip" />
+    <div
+      h10 flex="~ row" items-center relative
+      :class="header
+        ? 'rounded-full bg-sunken ps-3 pe-10 focus-within:bg-raised focus-within:outline-1 focus-within:outline-solid focus-within:outline-$c-border'
+        : 'bg-base border border-base ps-4 pe-1 rounded-3 focus-within:box-shadow-outline'"
+    >
+      <div v-if="header" i-rivage:search text-18px pointer-events-none text-secondary class="rtl-flip" />
+      <div v-else i-ri:search-2-line pointer-events-none text-secondary mt="1px" class="rtl-flip" />
       <input
         ref="input"
         v-model="query"
@@ -77,7 +88,7 @@ function activate() {
         ps-3
         pe-1
         ml-1
-        :placeholder="t('nav.search')"
+        :placeholder="header ? t('souq.header.search') : t('nav.search')"
         pb="1px"
         placeholder-text-secondary
         @keydown.down.prevent="shift(1)"
@@ -88,6 +99,7 @@ function activate() {
       <button v-if="query.length" btn-action-icon text-secondary @click="query = ''; input?.focus()">
         <span aria-hidden="true" class="i-ri:close-line" />
       </button>
+      <img v-if="header" src="/suq-wave-logo.svg" alt="" pointer-events-none absolute inset-ie-3 h-6 w-6 rounded-md op-80>
     </div>
     <!-- Results -->
     <div left-0 top-11 absolute w-full z-10 group-focus-within="pointer-events-auto visible" invisible pointer-events-none>
