@@ -63,10 +63,10 @@ watch(visibility, v => v === 'visible' && loadTrends())
     :more-to="moreTo"
     data-testid="aside-discover"
   >
-    <ul mt-1 flex="~ col">
+    <ul mt-4px flex="~ col">
       <li v-for="row in rows" :key="row.code">
-        <NuxtLink :to="row.to" flex items-center gap-2 rounded-md py-1 text-14px leading-5 text-soft hover:bg-active>
-          <span flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-chip text-11px font-semibold text-base aria-hidden="true">
+        <NuxtLink :to="row.to" flex items-center gap-8px rounded-md py-4px text-14px leading-20px text-soft hover:bg-active>
+          <span flex h-16px w-16px shrink-0 items-center justify-center rounded-full bg-chip text-11px font-semibold text-base aria-hidden="true">
             {{ row.name.charAt(0).toUpperCase() }}
           </span>
           <span truncate>q/{{ row.name }}</span>

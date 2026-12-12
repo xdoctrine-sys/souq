@@ -41,6 +41,9 @@
   /* Rivage: text on the accent colour is white in both modes */
   --c-text-on-primary: #ffffff;
   --c-downvote: #6a5acd;
+  /* the vote temperature of the Rivage template: orange above zero, glacier blue below (both themes) */
+  --c-hot: #ff4500;
+  --c-cold: #7fd0e8;
 }
 
 .dark {

@@ -6,7 +6,7 @@ const { header = false } = defineProps<{
 
 const { busy, oauth, singleInstanceServer } = useSignIn()
 const signInClass = computed(() => header
-  ? 'h-8 px-3 py-0 text-12px'
+  ? 'h-32px px-12px py-0 text-12px'
   : 'text-sm px-2 py-1 xl:hidden')
 </script>
 
@@ -15,8 +15,7 @@ const signInClass = computed(() => header
     <div style="-webkit-touch-callout: none;">
       <AccountAvatar
         :account="currentUser.account"
-        h-8
-        w-8
+        :class="header ? 'h-32px w-32px' : 'h-8 w-8'"
         :draggable="false"
         square
       />

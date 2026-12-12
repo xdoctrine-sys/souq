@@ -124,22 +124,23 @@ const noUserVisual = computed(() => isHydrated.value && userOnly && !currentUser
       padding-bottom: 0.05rem;
     }
   }
-  /* SUQ: wide screens use the Rivage menu rows: 40px tall, 20px icon, 14px grey text,
+  /* SUQ: wide screens use the Rivage menu rows (in px: Elk's root is 15px, the template's 16px): 40px tall, 20px icon, 14px grey text,
      the current entry semi-bold on grey (not orange) */
   @media screen and ( min-width: 1280px ) {
     .item {
-      height: 2.5rem;
+      height: 40px;
       width: 100%;
       margin: 0;
-      padding: 0 0.5rem;
-      gap: 0.5rem;
-      border-radius: 0.375rem;
-      font-size: 0.875rem;
-      line-height: 1.25rem;
+      padding: 0 8px;
+      gap: 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      line-height: 20px;
       color: var(--c-text-soft);
     }
     .item :deep(> div:first-child) {
-      font-size: 1.25rem;
+      /* Elk icons are drawn at 1.2em: 20px icons as in the template */
+      font-size: calc(20px / 1.2);
     }
     .nav-side-active .item {
       background: var(--c-bg-active);

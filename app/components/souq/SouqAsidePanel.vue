@@ -17,15 +17,15 @@ const expanded = defineModel<boolean>('expanded', { default: false })
 </script>
 
 <template>
-  <section rounded-2 bg-rail-card px-16px pt-2 pb-1>
+  <section rounded-8px bg-rail-card px-16px pt-8px pb-4px>
     <div flex items-center justify-between>
-      <h2 text-12px leading-4 font-semibold uppercase text-soft>
+      <h2 text-12px leading-16px font-semibold uppercase text-soft>
         {{ title }}
       </h2>
       <button
         v-if="foldable"
         type="button"
-        grid h-6 w-6 place-items-center rounded-full text-secondary hover:bg-active
+        grid h-24px w-24px place-items-center rounded-full text-secondary hover:bg-active
         :aria-expanded="open"
         :aria-label="title"
         @click="open = !open"
@@ -38,14 +38,14 @@ const expanded = defineModel<boolean>('expanded', { default: false })
       <NuxtLink
         v-if="more && moreTo"
         :to="moreTo"
-        mt-1 h-7 inline-flex items-center text-12px font-semibold text-soft hover:underline
+        mt-4px h-28px inline-flex items-center text-12px font-semibold text-soft hover:underline
       >
         {{ $t('souq.aside.see_more') }}
       </NuxtLink>
       <button
         v-else-if="more"
         type="button"
-        mt-1 h-7 text-12px font-semibold text-soft hover:underline
+        mt-4px h-28px text-12px font-semibold text-soft hover:underline
         :aria-expanded="expanded"
         @click="expanded = !expanded"
       >

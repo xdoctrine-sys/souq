@@ -64,16 +64,16 @@ watch(visibility, v => v === 'visible' && load())
     :more-to="moreTo"
     data-testid="aside-popular"
   >
-    <ul mt-2 flex="~ col" gap-2>
-      <li v-for="account in rows" :key="account.id" flex items-center gap-2>
+    <ul mt-8px flex="~ col" gap-8px>
+      <li v-for="account in rows" :key="account.id" flex items-center gap-8px>
         <NuxtLink :to="getAccountRoute(account)" shrink-0>
-          <AccountAvatar :account="account" h-6 w-6 rounded-full />
+          <AccountAvatar :account="account" h-24px w-24px rounded-full />
         </NuxtLink>
         <div min-w-0 flex-1>
-          <NuxtLink :to="getAccountRoute(account)" block truncate text-14px leading-5 font-semibold text-base hover:underline>
+          <NuxtLink :to="getAccountRoute(account)" block truncate text-14px leading-20px font-semibold text-base hover:underline>
             <AccountDisplayName :account="account" />
           </NuxtLink>
-          <p truncate text-12px leading-4 text-secondary>
+          <p truncate text-12px leading-16px text-secondary>
             {{ $t('account.followers_count', [formatHumanReadableNumber(account.followersCount)], account.followersCount) }}
           </p>
         </div>
