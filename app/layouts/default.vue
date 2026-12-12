@@ -17,12 +17,12 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
 
 <template>
   <!-- SUQ: the Rivage top bar (3.5rem) sits above the three columns, so they stick below it -->
-  <!-- SUQ: on wide screens the columns sit side by side as in the Rivage template: menu 288px,
-       timeline 756px, right column 316px, 16px apart, centred in 1392px (ben, 2026-12-12) -->
+  <!-- SUQ: the columns sit side by side as in the Rivage template: menu 288px (icon rail below xl),
+       timeline filling the room up to 756px, right column 316px, 16px apart, centred in 1392px (ben, 2026-12-12) -->
   <NavHeader />
   <div h-full :data-mode="isHydrated && isGrayscale ? 'grayscale' : ''">
-    <main flex w-full mxa lg:max-w-80rem xl:max-w-1392px xl:justify-center xl:gap-16px xl:px-16px>
-      <aside class="w-1/8 md:w-1/6 lg:w-1/5 xl:w-72 zen-hide" hidden sm:flex justify-end relative xl:shrink-0 xl:basis-288px>
+    <main flex w-full mxa md:max-w-1392px md:justify-center md:gap-16px md:px-16px>
+      <aside class="w-1/8 md:w-20 xl:w-72 zen-hide" hidden sm:flex justify-end relative md:shrink-0 xl:basis-288px>
         <div sticky top-14 w-20 xl:w-full h="[calc(100dvh-3.5rem)]" flex="~ col" lt-xl-items-center>
           <slot name="left">
             <div flex="~ col" overflow-y-auto scrollbar-hide justify-between h-full max-w-full overflow-x-hidden>
@@ -57,7 +57,7 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
           </slot>
         </div>
       </aside>
-      <div w-full min-h-screen :class="isHydrated && wideLayout ? 'xl:w-full sm:w-600px' : 'sm:w-600px md:shrink-0 xl:w-full xl:max-w-756px xl:shrink'" border-base>
+      <div w-full min-h-screen :class="isHydrated && wideLayout ? 'xl:w-full sm:w-600px' : 'sm:w-600px md:w-auto md:flex-1 md:min-w-0 md:max-w-756px'" border-base>
         <div min-h="[calc(100vh-3.5rem)]" sm:min-h-screen>
           <slot />
         </div>
