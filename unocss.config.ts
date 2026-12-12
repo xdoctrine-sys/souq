@@ -47,11 +47,13 @@ export default defineConfig({
       'text-soft': 'text-$c-text-soft',
       'text-link-blue': 'text-$c-link',
       'text-downvote': 'text-$c-downvote',
+      'text-on-primary': 'text-$c-text-on-primary',
 
       // buttons
       'btn-base': 'cursor-pointer disabled:pointer-events-none disabled:bg-$c-bg-btn-disabled disabled:text-$c-text-btn-disabled',
-      'btn-solid': 'btn-base px-4 py-2 rounded text-inverted bg-$c-primary hover:bg-$c-primary-active',
-      'btn-outline': 'btn-base px-4 py-2 rounded text-$c-primary border border-$c-primary hover:bg-$c-primary hover:text-inverted',
+      // SUQ: Rivage buttons are pills, white text on the accent, brighter on hover
+      'btn-solid': 'btn-base px-4 py-2 rounded-full font-semibold text-on-primary bg-$c-primary hover:brightness-110',
+      'btn-outline': 'btn-base px-4 py-2 rounded-full text-$c-primary border border-$c-primary hover:bg-$c-primary hover:text-on-primary',
       'btn-text': 'btn-base px-4 py-2 text-$c-primary hover:text-$c-primary-active',
       'btn-action-icon': 'btn-base hover:bg-active rounded-full h9 w9 flex items-center justify-center disabled:bg-transparent disabled:text-$c-text-secondary',
       'btn-danger': 'btn-base px-4 py-2 rounded text-white bg-$c-danger hover:bg-$c-danger-active',

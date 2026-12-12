@@ -37,6 +37,8 @@
 
   /* Rivage: link list blue and the downvote purple */
   --c-link: #7aa7d8;
+  /* Rivage: text on the accent colour is white in both modes */
+  --c-text-on-primary: #ffffff;
   --c-downvote: #6a5acd;
 }
 

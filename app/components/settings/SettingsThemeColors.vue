@@ -7,10 +7,13 @@ const themes = await import('~/constants/themes.json').then((r) => {
   const themes = r.default as [string, ThemeColors][]
   for (const [key, theme] of themes) {
     map.get('dark')!.push([key, theme])
-    map.get('light')!.push([key, {
-      ...theme,
-      '--c-primary': `color-mix(in srgb, ${theme['--c-primary']}, black 25%)`,
-    }])
+    // SUQ: the Rivage accent keeps its exact orange in light mode, as in the template
+    map.get('light')!.push([key, key === THEME_COLORS.defaultTheme
+      ? theme
+      : {
+          ...theme,
+          '--c-primary': `color-mix(in srgb, ${theme['--c-primary']}, black 25%)`,
+        }])
   }
   return map
 })

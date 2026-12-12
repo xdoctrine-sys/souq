@@ -43,8 +43,8 @@ function follow() {
         type="button"
         btn-base h-26px shrink-0 rounded-full px-14px text-12px font-semibold leading-none transition
         :class="following
-          ? (overlay ? 'border border-$c-primary bg-$c-overlay-scrim text-primary hover:bg-$c-primary hover:text-inverted' : 'border border-$c-primary bg-transparent text-primary hover:bg-$c-primary hover:text-inverted')
-          : 'bg-$c-primary text-inverted hover:bg-$c-primary-active'"
+          ? (overlay ? 'border border-$c-primary bg-$c-overlay-scrim text-primary hover:bg-$c-primary hover:text-on-primary' : 'border border-$c-primary bg-transparent text-primary hover:bg-$c-primary hover:text-on-primary')
+          : 'bg-$c-primary text-on-primary hover:brightness-110'"
         :aria-pressed="following"
         data-testid="souq-story-follow"
         @click.stop="follow"

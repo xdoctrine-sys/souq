@@ -85,7 +85,7 @@ function cropImage() {
       </div>
       <div m-4>
         <button
-          btn-solid w-full rounded text-sm
+          btn-solid w-full text-sm
           @click="cropImage()"
         >
           {{ $t('action.confirm') }}
