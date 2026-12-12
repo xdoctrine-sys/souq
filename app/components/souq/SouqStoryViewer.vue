@@ -254,18 +254,18 @@ onMounted(async () => {
   --c-overlay-control-bg: color-mix(in srgb, var(--c-bg-active) 85%, transparent);
   --c-overlay-control-hover: var(--c-bg-active);
   --c-progress-track: rgb(243 243 243 / 0.38);
-  /* Under the header and above the bottom bar on phones. */
-  height: calc(100dvh - 7.5rem);
+  /* Under the top bar (3.5rem), the page header and above the bottom bar on phones. */
+  height: calc(100dvh - 11rem);
 }
 @media (min-width: 640px) {
   .souq-stories {
-    height: calc(100dvh - 3.5rem);
+    height: calc(100dvh - 7rem);
   }
 }
 @media (min-width: 1280px) {
   /* MainContent keeps a 1.5rem spacer above its content there. */
   .souq-stories {
-    height: calc(100dvh - 1.5rem);
+    height: calc(100dvh - 5rem);
   }
 }
 .souq-stories-scroller {

@@ -702,6 +702,11 @@
       "sort_by": "Sort by",
       "upvote": "Upvote"
     },
+    "header": {
+      "get_app": "Get the app",
+      "more": "More options",
+      "search": "Search SŨQ"
+    },
     "listing": {
       "category_unknown": "Uncategorized",
       "location_unknown": "Unknown location",

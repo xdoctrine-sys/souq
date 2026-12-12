@@ -23,7 +23,7 @@ const containerClass = computed(() => {
   if (!isHydrated.value || !sticky.value || (windowHeight.value < containerHeight.value))
     return null
 
-  return 'lg:sticky lg:top-0'
+  return 'lg:sticky lg:top-14'
 })
 
 const showBackButton = computed(() => {
@@ -41,7 +41,7 @@ const showBackButton = computed(() => {
 <template>
   <div ref="container" :class="containerClass">
     <div
-      sticky top-0 z-20
+      sticky top-14 z-20
       pt="[env(safe-area-inset-top,0)]"
       bg="[rgba(var(--rgb-bg-base),0.7)]"
       :class="{
@@ -66,8 +66,7 @@ const showBackButton = computed(() => {
         <div flex="~ items-center shrink-0 gap-x-2" px-3>
           <slot name="actions" />
           <PwaBadge xl:hidden />
-          <NavUser v-if="isHydrated" />
-          <NavUserSkeleton v-else />
+          <!-- SUQ: sign-in and the account menu live in the top bar (NavHeader) -->
         </div>
       </div>
       <slot name="header">

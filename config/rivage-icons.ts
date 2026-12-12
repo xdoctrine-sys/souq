@@ -25,5 +25,6 @@ export const rivageIcons: Record<string, string> = {
   'more': glyph('<circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/>'),
   'left': glyph('<path d="m14.5 6-6 6 6 6"/>'),
   'right': glyph('<path d="m9.5 6 6 6-6 6"/>'),
+  'search': glyph('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/>'),
   'eye-off': glyph('<path d="M3 3l18 18"/><path d="M10.6 6.3A9.6 9.6 0 0 1 12 6.2c5 0 9 5.8 9 5.8a17 17 0 0 1-3 3.4M6.4 8A17 17 0 0 0 3 12s4 5.8 9 5.8a9.4 9.4 0 0 0 3.3-.6"/>'),
 }
