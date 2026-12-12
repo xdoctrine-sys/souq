@@ -56,7 +56,8 @@ const allowEmbeddedMedia = computed(() => status.card?.html && embeddedMediaPref
         <p>{{ `${$t('status.filter_hidden_phrase')}: ${filterPhrase}` }}</p>
       </template>
       <StatusBody v-if="!(isSensitiveNonSpoiler || hideAllMedia)" :status="status" :newer="newer" :with-action="!isDetails" :is-nested="isNested" :class="isDetails ? 'text-xl' : ''" />
-      <StatusTranslation :status="status" />
+      <!-- SUQ feed: the translate entry lives in the post's ⋯ menu -->
+      <StatusTranslation v-if="!feed" :status="status" />
       <StatusPoll v-if="status.poll" :status="status" />
       <StatusMedia
         v-if="status.mediaAttachments?.length"

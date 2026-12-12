@@ -647,6 +647,12 @@
     "title": "Share with SUQ"
   },
   "souq": {
+    "aside": {
+      "discover": "Discover",
+      "popular": "Popular SUQ",
+      "see_less": "See less",
+      "see_more": "See more"
+    },
     "browse": {
       "categories": "Categories",
       "category_not_found": "This category does not exist or is no longer active.",

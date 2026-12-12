@@ -36,6 +36,7 @@ export default defineConfig({
       // SUQ (Rivage template)
       'bg-sunken': 'bg-$c-bg-sunken',
       'bg-raised': 'bg-$c-bg-raised',
+      'bg-rail-card': 'bg-$c-bg-rail-card',
       'bg-chip': 'bg-$c-bg-chip',
 
       // text colors

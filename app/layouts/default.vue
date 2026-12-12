@@ -12,7 +12,6 @@ const showUserPicker = logicAnd(
 )
 
 const isGrayscale = usePreferences('grayscaleMode')
-const instance = computed(() => instanceStorage.value[currentServer.value])
 </script>
 
 <template>
@@ -71,13 +70,10 @@ const instance = computed(() => instanceStorage.value[currentServer.value])
           <slot name="right">
             <!-- SUQ: the search field lives in the top bar now -->
 
-            <!-- server info -->
-            <div v-if="!currentUser && instance" grid gap-3 m3>
-              <span text-size-lg text-primary font-bold>{{ instance.title }}</span>
-              <img v-if="instance.thumbnail?.url" rounded-3 :src="instance.thumbnail.url" :alt="$t('server.thumbnail_description', [instance.title])">
-              <p text-secondary>
-                {{ instance.description }}
-              </p>
+            <!-- SUQ: the Rivage right column cards (ben, 2026-12-12), in place of the server info -->
+            <div flex="~ col" gap-3>
+              <SouqAsidePopular />
+              <SouqAsideDiscover />
             </div>
 
             <div flex-auto />

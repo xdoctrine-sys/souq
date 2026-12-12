@@ -182,6 +182,8 @@ function showReactedBy() {
           />
         </template>
 
+        <StatusTranslation v-if="feed" :status="status" item />
+
         <CommonDropdownItem
           is="button"
           v-if="(getPreferences(userSettings, 'zenMode') && !details) || feed"

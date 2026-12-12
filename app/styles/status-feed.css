@@ -51,3 +51,13 @@
 .status-feed .poll-wrapper form label {
   --at-apply: 'h-9 w-full rounded-full border border-base px-3 text-14px hover:border-secondary hover:bg-sunken';
 }
+
+/* SUQ feed: the text always lines up under the avatar and name, whatever its own
+   language direction (dir="auto" keeps the right reading order of an Arabic post,
+   but its alignment follows the page, not the post) — ben, 2026-12-12 */
+html[dir='ltr'] .status-feed :is(.status-body, .content-rich, .status-feed-title) {
+  text-align: left;
+}
+html[dir='rtl'] .status-feed :is(.status-body, .content-rich, .status-feed-title) {
+  text-align: right;
+}

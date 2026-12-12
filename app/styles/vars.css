@@ -16,6 +16,7 @@
   /* Rivage: a post's own surface (sunken) and the white/grey chip of a button */
   --c-bg-sunken: #f6f8f9;
   --c-bg-raised: #ffffff;
+  --c-bg-rail-card: #ffffff;
   --c-bg-chip: #ffffff;
   --c-bg-code: #00000006;
   --c-bg-selection: #8885;
@@ -62,6 +63,7 @@
   --c-bg-card: #ffffff06;
   --c-bg-sunken: #0c0e10;
   --c-bg-raised: #101213;
+  --c-bg-rail-card: #121415;
   --c-bg-chip: #181a1b;
   --c-bg-code: #ffffff06;
   --c-bg-dm: #0a2f35;
