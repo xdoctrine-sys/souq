@@ -2,7 +2,7 @@ import type { mastodon } from 'masto'
 import { createRestAPIClient } from 'masto'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createSouqStory, souqStoriesPaginator } from '../../../app/composables/souq/api'
-import { formatStoryTime, nextStorySpeed, storyIndexAfter, storyVideo, storyVideoProblem } from '../../../app/composables/souq/stories'
+import { applyStoryStreamEvent, formatStoryTime, nextStorySpeed, storyIndexAfter, storyVideo, storyVideoProblem } from '../../../app/composables/souq/stories'
 
 describe('souq story helpers', () => {
   it('formats the player time', () => {
@@ -36,6 +36,40 @@ describe('souq story helpers', () => {
     const status = (types: string[]) => ({ mediaAttachments: types.map((type, id) => ({ id: String(id), type })) }) as unknown as mastodon.v1.Status
     expect(storyVideo(status(['image', 'gifv']))?.id).toBe('1')
     expect(storyVideo(status(['image']))).toBeUndefined()
+  })
+})
+
+describe('souq stories streaming', () => {
+  const story = (id: string, extra: object = {}) => ({ id, souqStory: { expiresAt: 'x' }, mediaAttachments: [{ id: `m${id}`, type: 'video' }], ...extra }) as unknown as mastodon.v1.Status
+  const lists = (ids: string[]) => ({ stories: ids.map(id => story(id)), incoming: [] as mastodon.v1.Status[] })
+
+  it('keeps a new story aside so the one on screen does not move', () => {
+    const state = lists(['3', '2'])
+    expect(applyStoryStreamEvent(state, 1, { event: 'update', payload: story('4') })).toBe(1)
+    expect(state.incoming.map(s => s.id)).toEqual(['4'])
+    expect(state.stories.map(s => s.id)).toEqual(['3', '2'])
+  })
+
+  it('ignores ordinary posts and duplicates', () => {
+    const state = lists(['3'])
+    applyStoryStreamEvent(state, 0, { event: 'update', payload: { id: '9', mediaAttachments: [{ type: 'video' }] } })
+    applyStoryStreamEvent(state, 0, { event: 'update', payload: story('3') })
+    expect(state.incoming).toEqual([])
+  })
+
+  it('applies edits in place and drops a story that lost its video', () => {
+    const state = lists(['3', '2'])
+    applyStoryStreamEvent(state, 0, { event: 'status.update', payload: story('2', { content: 'edited' }) })
+    expect((state.stories[1] as unknown as { content: string }).content).toBe('edited')
+    expect(applyStoryStreamEvent(state, 1, { event: 'status.update', payload: story('2', { mediaAttachments: [] }) })).toBe(0)
+    expect(state.stories.map(s => s.id)).toEqual(['3'])
+  })
+
+  it('removes a deleted story and keeps watching the same one', () => {
+    const state = lists(['5', '4', '3'])
+    expect(applyStoryStreamEvent(state, 2, { event: 'delete', payload: '5' })).toBe(1)
+    expect(state.stories[1]!.id).toBe('3')
+    expect(applyStoryStreamEvent(state, 1, { event: 'delete', payload: '3' })).toBe(0)
   })
 })
 

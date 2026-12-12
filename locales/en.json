@@ -786,7 +786,9 @@
       "use": "Use the {0} server"
     },
     "stories": {
+      "auto_scroll": "Auto-scroll",
       "change_video": "Choose another video",
+      "comments": "Comments",
       "create": "Create a story",
       "empty": "No stories right now. Be the first to share one!",
       "error_horizontal": "The video must be vertical (taller than wide).",
@@ -798,7 +800,9 @@
       "form_hint": "One vertical video of at most {0} seconds. Your story shows in Stories for a limited time, then stays on your profile.",
       "load_error": "The stories could not be loaded.",
       "mute": "Mute",
+      "new_stories": "{v} new stories|{v} new story|{v} new stories",
       "next": "Next story",
+      "no_comments": "No comments yet.",
       "open_post": "Open the post",
       "pause": "Pause",
       "pick_video": "Choose a video",
@@ -808,6 +812,7 @@
       "progress": "Video progress",
       "publish": "Publish the story",
       "publishing": "Publishing…",
+      "reply": "Reply",
       "see_all": "See all",
       "speed": "Playback speed",
       "text": "Text",
