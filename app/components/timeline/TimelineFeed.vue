@@ -27,7 +27,8 @@ watch(sort, (value) => {
 </script>
 
 <template>
-  <div px-2>
+  <!-- SUQ: the 8px side margin of the Rivage shell on phones; from md the layout gives the room -->
+  <div px-2 md:px-0>
     <TimelineSortBar v-model="sort" />
     <!-- kept mounted: a Mastodon paginator cannot be read twice from the start -->
     <div v-show="sort !== 'hot'">
