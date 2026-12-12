@@ -2,13 +2,15 @@
 import type { mastodon } from 'masto'
 import { toggleFollowAccount, useRelationship } from '~/composables/masto/relationship'
 
-const { account, context, command, compact = false, ...props } = defineProps<{
+const { account, context, command, compact = false, accent = false, ...props } = defineProps<{
   account: mastodon.v1.Account
   relationship?: mastodon.v1.Relationship
   context?: 'followedBy' | 'following'
   command?: boolean
   /** SUQ: the Rivage post column's small white "Join" pill */
   compact?: boolean
+  /** SUQ: with `compact`, the orange pill of the Rivage right column */
+  accent?: boolean
 }>()
 
 const { t } = useI18n()
@@ -107,7 +109,7 @@ function compactClick() {
     v-if="showCompact"
     type="button"
     h-6 shrink-0 rounded-full px-2.5 text-12px font-semibold transition-colors
-    :class="compactJoined ? 'bg-chip text-secondary hover:bg-active' : 'bg-white text-[#1a1a1b] hover:brightness-95'"
+    :class="compactJoined ? 'bg-chip text-secondary hover:bg-active' : accent ? 'bg-primary text-on-primary hover:brightness-110' : 'bg-white text-[#1a1a1b] hover:brightness-95'"
     :aria-pressed="compactJoined"
     data-testid="status-feed-join"
     @click="compactClick"

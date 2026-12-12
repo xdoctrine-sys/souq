@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
 
-const { status } = defineProps<{
+const { status, item = false } = defineProps<{
   status: mastodon.v1.Status
+  /** SUQ feed: shown as an entry of the post's ⋯ menu instead of a link under the text */
+  item?: boolean
 }>()
 
 const {
@@ -31,7 +33,15 @@ async function toggleTranslation() {
 </script>
 
 <template>
-  <div v-if="showButton">
+  <CommonDropdownItem
+    is="button"
+    v-if="showButton && item"
+    :text="translation.visible ? $t('menu.show_untranslated') : $t('menu.translate_post')"
+    :icon="translating ? 'i-ri:loader-2-fill animate-spin' : 'i-ri:translate'"
+    :disabled="translating"
+    @click="toggleTranslation"
+  />
+  <div v-else-if="showButton">
     <button
       p-0 flex="~ center" gap-2 text-sm
       :disabled="translating" disabled-bg-transparent btn-text class="disabled-text-$c-text-btn-disabled-deeper" @click="toggleTranslation"

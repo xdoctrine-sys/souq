@@ -561,6 +561,12 @@
     "title": "شارك مع SUQ"
   },
   "souq": {
+    "aside": {
+      "discover": "اكتشف",
+      "popular": "الأكثر شعبية في SUQ",
+      "see_less": "عرض أقل",
+      "see_more": "عرض المزيد"
+    },
     "browse": {
       "categories": "الفئات",
       "category_not_found": "هذه الفئة غير موجودة أو لم تعد نشطة.",
