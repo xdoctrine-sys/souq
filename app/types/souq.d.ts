@@ -172,5 +172,7 @@ declare module 'masto/mastodon/entities/v1/status.js' {
   interface Status {
     /** SOUQ listing attached to the status; absent when the status is not a listing. */
     souqListing?: SouqListing | null
+    /** Present when the status is a story; `expiresAt` is when it leaves the Stories screen. */
+    souqStory?: { expiresAt: string } | null
   }
 }
