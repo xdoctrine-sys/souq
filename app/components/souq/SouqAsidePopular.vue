@@ -6,6 +6,8 @@ import type { mastodon } from 'masto'
  * Signed in: Mastodon's suggestions for this person (accounts their network follows,
  * staff picks, active local accounts), with "See more" opening Explore › For you.
  * Visitor: the most active local accounts of the public directory, unfolding in place.
+ * When that list is empty (no account has opted into the directory yet), the authors
+ * of the recent local posts are used instead, most followed first.
  * The list is fetched again every few minutes and when the tab comes back into view.
  */
 const SHOWN = 5
@@ -20,11 +22,25 @@ const signedIn = computed(() => !!currentUser.value)
 const rows = computed(() => expanded.value ? accounts.value : accounts.value.slice(0, SHOWN))
 const moreTo = computed(() => signedIn.value ? `/${currentServer.value}/explore/users` : undefined)
 
+async function recentLocalAuthors(): Promise<mastodon.v1.Account[]> {
+  const statuses = await client.value.v1.timelines.public.list({ local: true, limit: 40 })
+  const byId = new Map<string, mastodon.v1.Account>()
+  for (const status of statuses) {
+    const account = (status.reblog ?? status).account
+    if (account.id !== currentUser.value?.account.id)
+      byId.set(account.id, account)
+  }
+  return [...byId.values()]
+    .sort((a, b) => b.followersCount - a.followersCount)
+    .slice(0, SHOWN * 2)
+}
+
 async function load() {
   try {
-    accounts.value = signedIn.value
+    const found = signedIn.value
       ? (await client.value.v2.suggestions.list({ limit: SHOWN * 2 })).map(s => s.account)
       : await client.value.v1.directory.list({ order: 'active', local: true, limit: SHOWN * 2 })
+    accounts.value = found.length ? found : await recentLocalAuthors()
   }
   catch {
     // keep what is already shown
