@@ -747,6 +747,12 @@
       "title": "My listings"
     },
     "nav": {
+      "ad": {
+        "action": "Visit",
+        "alt": "Advert: a car showroom",
+        "tagline": "New. Used. Test drive.",
+        "title": "Car showroom"
+      },
       "live": "LIVE",
       "more": "More",
       "signup": {
