@@ -330,7 +330,7 @@ export function provideGlobalCommands() {
 
     visible: () => user.account.id !== currentUser.value?.account.id,
 
-    name: () => t('command.switch_account', [getFullHandle(user.account)]),
+    name: () => t('command.switch_account', [getSouqHandle(user.account)]),
     icon: 'i-ri:user-shared-line',
 
     onActivate() {
@@ -342,7 +342,7 @@ export function provideGlobalCommands() {
 
     visible: () => currentUser.value,
 
-    name: () => t('user.sign_out_account', [getFullHandle(currentUser.value!.account)]),
+    name: () => t('user.sign_out_account', [getSouqHandle(currentUser.value!.account)]),
     icon: 'i-ri:logout-box-line',
 
     onActivate() {

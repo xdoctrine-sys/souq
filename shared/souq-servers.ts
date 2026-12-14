@@ -15,10 +15,20 @@ export interface SouqServer {
   domain: string | null
   /** IANA time zones that belong to this country. */
   timeZones: string[]
+  /**
+   * Region letter shown before usernames: `q/beny` for Qatar. Each future
+   * regional server gets its own letter.
+   */
+  prefix: string
+  /**
+   * Domain in the server's account handles (Mastodon `LOCAL_DOMAIN`), when it
+   * differs from the API domain: `beny@suq.onl` while the API lives on Railway.
+   */
+  accountDomain: string | null
 }
 
 export const SOUQ_SERVERS: readonly SouqServer[] = [
-  { country: 'QA', domain: null, timeZones: ['Asia/Qatar'] },
+  { country: 'QA', domain: null, timeZones: ['Asia/Qatar'], prefix: 'q', accountDomain: 'suq.onl' },
 ]
 
 export type SouqCountrySource = 'header' | 'timezone' | 'language'
@@ -118,4 +128,23 @@ export function souqCountryForServer(domain: string | null | undefined, defaultS
     return null
   const target = domain.toLowerCase()
   return SOUQ_SERVERS.find(s => resolveSouqServerDomain(s, defaultServer).toLowerCase() === target)?.country ?? null
+}
+
+/**
+ * The SUQ server an account handle domain belongs to: either its API domain or
+ * its account domain (`LOCAL_DOMAIN`). Null for any other Mastodon server.
+ */
+export function souqServerForAccountDomain(domain: string | null | undefined, defaultServer: string): SouqServer | null {
+  if (!domain)
+    return null
+  const target = domain.toLowerCase()
+  return SOUQ_SERVERS.find(s =>
+    resolveSouqServerDomain(s, defaultServer).toLowerCase() === target
+    || s.accountDomain?.toLowerCase() === target,
+  ) ?? null
+}
+
+/** `q/beny`: the region letter of the server, a slash, then the name. */
+export function souqRegionHandle(prefix: string, name: string): string {
+  return `${prefix}/${name}`
 }

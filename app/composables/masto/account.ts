@@ -1,4 +1,5 @@
 import type { mastodon } from 'masto'
+import { souqRegionHandle, souqServerForAccountDomain } from '#shared/souq-servers'
 
 const EMOJI_REGEX = /:([\w-]+):/g
 
@@ -56,4 +57,25 @@ export function useAccountHandle(account: mastodon.v1.Account, fullServer = true
     ? getFullHandle(account)
     : getShortHandle(account),
   )
+}
+
+/**
+ * SUQ: region letter of the account's server (`q` for Qatar), or null when the
+ * account lives on a server that is not a SUQ server.
+ */
+export function getSouqRegionPrefix(account: mastodon.v1.Account): string | null {
+  const defaultServer = useRuntimeConfig().public.defaultServer as string
+  const domain = account.acct?.includes('@') ? account.acct.split('@')[1] : (currentServer.value || defaultServer)
+  return souqServerForAccountDomain(domain, defaultServer)?.prefix ?? null
+}
+
+/**
+ * SUQ: handle shown to people. `q/beny` for an account of a SUQ server,
+ * the usual full `@user@domain` for any other server.
+ */
+export function getSouqHandle(account: mastodon.v1.Account): string {
+  const prefix = getSouqRegionPrefix(account)
+  if (prefix && account.username)
+    return souqRegionHandle(prefix, account.username)
+  return getFullHandle(account)
 }

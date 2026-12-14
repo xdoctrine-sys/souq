@@ -36,7 +36,7 @@ function follow() {
           w-26px h-26px shrink-0 rounded-full ring-1
           :class="overlay ? 'ring-$c-overlay-ring' : 'ring-$c-border'"
         />
-        <span truncate text-14px font-bold leading-20px :class="overlay ? 'text-$c-overlay-text' : 'text-base'" dir="ltr">{{ account.acct.split('@')[0] }}</span>
+        <span truncate text-14px font-bold leading-20px :class="overlay ? 'text-$c-overlay-text' : 'text-base'" dir="ltr">{{ getSouqRegionPrefix(account) ? getSouqHandle(account) : account.acct.split('@')[0] }}</span>
       </NuxtLink>
       <button
         v-if="!isSelf"
