@@ -36,7 +36,7 @@ function previewHeader() {
   openMediaPreview([{
     id: `${account.acct}:header`,
     type: 'image',
-    previewUrl: account.header,
+    previewUrl: souqHeaderUrl(account.header),
     description: t('account.profile_description', [account.username]),
   }])
 }
@@ -45,7 +45,7 @@ function previewAvatar() {
   openMediaPreview([{
     id: `${account.acct}:avatar`,
     type: 'image',
-    previewUrl: account.avatar,
+    previewUrl: souqAvatarUrl(account.avatar),
     description: t('account.avatar_description', [account.username]),
   }])
 }
@@ -132,7 +132,7 @@ async function copyAccountName() {
       <AccountFollowRequestButton :account="account" :relationship="relationship" />
     </div>
     <component :is="hasHeader ? 'button' : 'div'" border="b base" z-1 @click="hasHeader ? previewHeader() : undefined">
-      <img h-50 height="200" w-full object-cover :src="account.header" :alt="t('account.profile_description', [account.username])">
+      <img h-50 height="200" w-full object-cover :src="souqHeaderUrl(account.header)" :alt="t('account.profile_description', [account.username])">
     </component>
     <div p4 mt--18 flex flex-col gap-4>
       <div relative>

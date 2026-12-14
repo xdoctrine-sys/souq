@@ -20,8 +20,8 @@ const headerInput = ref<any>()
 const account = computed(() => currentUser.value?.account)
 
 const onlineSrc = computed(() => ({
-  avatar: account.value?.avatar || '',
-  header: account.value?.header || '',
+  avatar: account.value?.avatar ? souqAvatarUrl(account.value.avatar) : '',
+  header: account.value?.header ? souqHeaderUrl(account.value.header) : '',
 }))
 
 const { form, reset, submitter, isDirty, isError } = useForm({
