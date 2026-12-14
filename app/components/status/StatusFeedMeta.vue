@@ -11,6 +11,8 @@ const { status, actions = true } = defineProps<{
 }>()
 
 const userSettings = useUserSettings()
+// SUQ: the name reads `q/أبو خالد`, `q` being the region letter of the author's server.
+const souqPrefix = computed(() => getSouqRegionPrefix(status.account))
 const statusRoute = computed(() => getStatusRoute(status))
 const createdAt = useFormattedDateTime(() => status.createdAt)
 const timeAgoOptions = useTimeAgoOptions(true)
@@ -23,11 +25,15 @@ const timeago = useTimeAgo(() => status.createdAt, timeAgoOptions)
       <AccountHoverWrapper :account="status.account">
         <NuxtLink :to="getAccountRoute(status.account)" flex min-w-0 items-center gap-4px hover:underline>
           <AccountAvatar :account="status.account" h-24px w-24px shrink-0 />
-          <AccountDisplayName
-            :account="status.account"
-            :hide-emojis="getPreferences(userSettings, 'hideUsernameEmojis')"
-            truncate pe-6px font-semibold text-base
-          />
+          <span dir="ltr" flex min-w-0 items-center pe-6px font-semibold text-base data-testid="status-feed-name">
+            <span v-if="souqPrefix" shrink-0>{{ souqPrefix }}/</span>
+            <bdi truncate>
+              <AccountDisplayName
+                :account="status.account"
+                :hide-emojis="getPreferences(userSettings, 'hideUsernameEmojis')"
+              />
+            </bdi>
+          </span>
         </NuxtLink>
       </AccountHoverWrapper>
       <template v-if="!getPreferences(userSettings, 'zenMode')">
