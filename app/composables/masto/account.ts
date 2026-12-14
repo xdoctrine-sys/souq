@@ -89,7 +89,7 @@ const MASTODON_DEFAULT_HEADER = '/headers/original/missing.png'
  */
 export function souqAvatarUrl(url: string | null | undefined): string {
   if (!url || url.endsWith(MASTODON_DEFAULT_AVATAR))
-    return '/suq-avatar-default.png'
+    return '/suq-default-avatar.png'
   return url
 }
 
