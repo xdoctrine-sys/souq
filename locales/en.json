@@ -651,7 +651,8 @@
       "discover": "Discover",
       "popular": "Popular SUQ",
       "see_less": "See less",
-      "see_more": "See more"
+      "see_more": "See more",
+      "trending": "Popular today"
     },
     "browse": {
       "categories": "Categories",
@@ -695,7 +696,7 @@
       "image_previous": "Previous image",
       "join": "Join",
       "joined": "Joined",
-      "scope": "Everywhere",
+      "local_heading": "Around {0}",
       "share": "Share",
       "soon": "Coming soon",
       "sort": {
@@ -706,6 +707,12 @@
         "top": "Top"
       },
       "sort_by": "Sort by",
+      "tabs": {
+        "following": "Following",
+        "for_you": "For you",
+        "label": "Feed",
+        "local": "Local"
+      },
       "upvote": "Hot"
     },
     "header": {
@@ -761,6 +768,7 @@
       },
       "live": "LIVE",
       "more": "More",
+      "sign_out": "Sign out",
       "signup": {
         "apple": "Continue with Apple",
         "email": "Use an email address",
