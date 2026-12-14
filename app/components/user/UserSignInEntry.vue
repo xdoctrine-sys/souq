@@ -1,14 +1,25 @@
 <script setup lang="ts">
+import { openSouqAuthDialog } from '~/composables/souq/auth'
 import { useSouqRegion } from '~/composables/souq/region'
 
 const { busy, oauth, singleInstanceServer } = useSignIn()
+// SUQ: the e-mail pill opens the SUQ sign-up form when the server has it.
+async function useEmail() {
+  if (await openSouqAuthDialog(publicServer.value, 'sign_up'))
+    return
+  if (singleInstanceServer)
+    oauth()
+  else
+    openSigninDialog()
+}
+
 const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dismissSuggestion } = useSouqRegion()
 </script>
 
 <template>
   <!-- SUQ: the Rivage sign-up card (bordered, centred title, three white pills, legal line).
-       Google and Apple are not offered by Mastodon yet ("Coming soon"); the e-mail pill opens
-       the existing sign-in. The country suggestion and the "public data" line stay. -->
+       Google and Apple are not offered yet ("Coming soon"); the e-mail pill opens the SUQ
+       sign-up form (SouqAuthDialog), or the Mastodon sign-in when the server has no SUQ forms. The country suggestion and the "public data" line stay. -->
   <div px-1 pb-2 lg:flex="~ col gap2" hidden>
     <div
       v-if="isHydrated && showSuggestion && suggestedCountryName"
@@ -50,7 +61,7 @@ const { serverLabel, showSuggestion, suggestedCountryName, acceptSuggestion, dis
         <button
           type="button" class="nav-side-signup-pill"
           :disabled="busy"
-          @click="singleInstanceServer ? oauth() : openSigninDialog()"
+          @click="useEmail()"
         >
           <span v-if="busy" aria-hidden="true" block animate animate-spin preserve-3d i-ri:loader-2-fill />
           {{ $t('souq.nav.signup.email') }}

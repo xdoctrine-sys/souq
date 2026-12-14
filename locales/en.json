@@ -654,6 +654,52 @@
       "see_more": "See more",
       "trending": "Popular today"
     },
+    "auth": {
+      "email": "Email address",
+      "errors": {
+        "account_conflict": "This username already belongs to another account. Contact SUQ support.",
+        "account_disabled": "This account is disabled.",
+        "account_not_ready": "Your account is not ready yet. Check your email.",
+        "account_pending": "Your account is waiting for approval.",
+        "email": {
+          "blank": "Enter your email address.",
+          "invalid": "This email address is not valid.",
+          "taken": "This email address is already used."
+        },
+        "invalid": "Check this field.",
+        "invalid_credentials": "Wrong username, email or password.",
+        "password": {
+          "invalid": "Choose another password (at least 8 characters, different from your username and email).",
+          "too_long": "This password is too long.",
+          "too_short": "At least 8 characters."
+        },
+        "phone_number": {
+          "invalid": "Enter the number in international format, for example +97455551234."
+        },
+        "registrations_closed": "Sign-ups are closed for now.",
+        "too_many_attempts": "Too many attempts. Try again in a few minutes.",
+        "two_factor_unsupported": "This account uses two-factor authentication, which this form does not support yet.",
+        "unavailable": "Sign-in is not available right now. Try again in a moment.",
+        "username": {
+          "invalid": "3 to 30 characters: letters, numbers and _.",
+          "taken": "This username is already taken."
+        }
+      },
+      "hide_password": "Hide password",
+      "login": "Username or email",
+      "password": "Password",
+      "password_hint": "At least 8 characters.",
+      "phone_number": "Mobile number",
+      "phone_number_hint": "International format, for example +97455551234",
+      "show_password": "Show password",
+      "sign_in": "Sign in",
+      "sign_in_submit": "Sign in",
+      "sign_in_title": "Welcome back to SUQ",
+      "sign_up": "Create an account",
+      "sign_up_submit": "Create my account",
+      "username": "Username",
+      "username_hint": "3 to 30 characters: letters, numbers and _. It cannot be changed later."
+    },
     "browse": {
       "categories": "Categories",
       "category_not_found": "This category does not exist or is no longer active.",
