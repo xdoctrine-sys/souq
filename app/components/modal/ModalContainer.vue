@@ -14,6 +14,7 @@ import {
   isReportDialogOpen,
   isSigninDialogOpen,
 } from '~/composables/dialog'
+import { isSouqAuthDialogOpen } from '~/composables/souq/auth'
 
 const isMac = useIsMac()
 
@@ -57,6 +58,9 @@ function handleReactedByClose() {
   <template v-if="isHydrated">
     <ModalDialog v-model="isSigninDialogOpen" py-4 px-8 max-w-125>
       <UserSignIn />
+    </ModalDialog>
+    <ModalDialog v-model="isSouqAuthDialogOpen" max-w-110 rounded-4>
+      <SouqAuthDialog />
     </ModalDialog>
     <ModalDialog v-model="isPreviewHelpOpen" keep-alive max-w-125>
       <HelpPreview @close="closePreviewHelp()" />

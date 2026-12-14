@@ -1,4 +1,5 @@
 import type { Ref } from 'vue'
+import { openSouqAuthDialog } from '~/composables/souq/auth'
 
 export function useSignIn(input?: Ref<HTMLInputElement | undefined>) {
   const singleInstanceServer = useRuntimeConfig().public.singleInstance
@@ -23,6 +24,15 @@ export function useSignIn(input?: Ref<HTMLInputElement | undefined>) {
 
     if (!singleInstanceServer && server.value)
       server.value = server.value.split('/')[0]
+
+    // SUQ: a server with the SUQ forms signs people in there, not on its
+    // Mastodon sign-in page.
+    const target = singleInstanceServer ? publicServer.value : (server.value || publicServer.value)
+    if (target && await openSouqAuthDialog(target)) {
+      busy.value = false
+      isSigninDialogOpen.value = false
+      return
+    }
 
     try {
       let href: string
