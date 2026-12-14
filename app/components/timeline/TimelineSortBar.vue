@@ -1,8 +1,8 @@
 <script setup lang="ts">
 /**
- * SUQ: the Rivage template's sort bar above the post column
- * ("✦ Best ▾ … Everywhere"). Its five sorts are the template's own, in its order;
- * Top and Rising are shown but not offered yet.
+ * SUQ: the Rivage template's toolbar above the post column: the sort control
+ * ("✦ Best ▾"), then the feed tabs beside it. Its five sorts are the template's
+ * own, in its order; Top and Rising are shown but not offered yet.
  */
 export type TimelineSort = 'best' | 'hot' | 'new'
 
@@ -19,7 +19,7 @@ const SORTS: { key: TimelineSort | 'top' | 'rising', icon: string, soon?: boolea
 </script>
 
 <template>
-  <div flex h-32px items-center gap-8px data-testid="timeline-sort-bar">
+  <div flex min-h-36px flex-wrap items-center gap-4px data-testid="timeline-sort-bar">
     <CommonDropdown placement="bottom-start" :distance="4" popper-class="timeline-sort-menu">
       <button
         type="button"
@@ -57,7 +57,7 @@ const SORTS: { key: TimelineSort | 'top' | 'rising', icon: string, soon?: boolea
         </ul>
       </template>
     </CommonDropdown>
-    <span ms-auto text-12px text-secondary>{{ t('souq.feed.scope') }}</span>
+    <TimelineFeedTabs />
   </div>
 </template>
 

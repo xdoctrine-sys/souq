@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
+import { useSouqAsideRefresh } from '~/composables/souq/aside'
 
 /**
  * Rivage right column, "Popular SUQ".
@@ -11,7 +12,6 @@ import type { mastodon } from 'masto'
  * The list is fetched again every few minutes and when the tab comes back into view.
  */
 const SHOWN = 5
-const REFRESH_MS = 5 * 60 * 1000
 
 const { client } = useMasto()
 const { formatHumanReadableNumber } = useHumanReadableNumber()
@@ -47,11 +47,8 @@ async function load() {
   }
 }
 
-onMounted(load)
+useSouqAsideRefresh(load)
 watch(() => currentUser.value?.account.id, load)
-useIntervalFn(load, REFRESH_MS)
-const visibility = useDocumentVisibility()
-watch(visibility, v => v === 'visible' && load())
 </script>
 
 <template>

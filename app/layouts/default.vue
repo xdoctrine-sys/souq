@@ -29,28 +29,20 @@ const isGrayscale = usePreferences('grayscaleMode')
               <!-- SUQ: a visitor who is not signed in sees the sign-up card instead of the menu (ben, 2026-12-12) -->
               <NavSide command :class="isHydrated && !currentUser ? 'xl:hidden' : ''" />
               <div flex-auto :class="isHydrated && !currentUser ? 'xl:hidden' : ''" />
-              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base :class="currentUser ? 'xl:border-t xl:border-base' : 'xl:static xl:order-first xl:pt-8px'">
+              <!-- SUQ: as in the Rivage template, the card and the advert under the menu: the sign-up card
+                   for a visitor (at the top, without the menu), the account card once signed in -->
+              <div v-if="isHydrated" flex flex-col sticky bottom-0 bg-base :class="currentUser ? '' : 'xl:static xl:order-first xl:pt-8px'">
                 <div hidden xl:block>
                   <UserSignInEntry v-if="!currentUser" />
-                </div>
-                <div v-if="currentUser" p6 pb8 w-full>
-                  <div hidden xl-block>
-                    <UserPicker v-if="showUserPicker" />
-                    <div v-else flex="~" items-center justify-between>
-                      <NuxtLink
-                        hidden xl:block
-                        rounded-3 text-primary text-start w-full
-                        hover:bg-active cursor-pointer transition-100
-                        :to="getAccountRoute(currentUser.account)"
-                      >
-                        <AccountInfo :account="currentUser.account" md:break-words square />
-                      </NuxtLink>
-                      <UserDropdown />
-                    </div>
+                  <div v-else px-4px pt-8px pb-24px>
+                    <UserPicker v-if="showUserPicker" mb-8px />
+                    <SouqRailAccount />
+                    <SouqRailAd />
                   </div>
-                  <UserDropdown xl:hidden />
                 </div>
-                <NavSideFooter hidden xl:flex />
+                <div v-if="currentUser" p6 pb8 w-full xl:hidden>
+                  <UserDropdown />
+                </div>
               </div>
             </div>
           </slot>
@@ -70,17 +62,20 @@ const isGrayscale = usePreferences('grayscaleMode')
           <slot name="right">
             <!-- SUQ: the search field lives in the top bar now -->
 
-            <!-- SUQ: the Rivage right column cards (ben, 2026-12-12), in place of the server info -->
+            <!-- SUQ: the Rivage right column cards (ben, 2026-12-12), in place of the server info:
+                 Popular SUQ, Discover, Popular today -->
             <div flex="~ col" gap-3>
               <SouqAsidePopular />
               <SouqAsideDiscover />
+              <SouqAsideTrending />
             </div>
 
-            <div flex-auto />
             <PwaPrompt />
             <PwaInstallPrompt />
             <LazyCommonPreviewPrompt v-if="info.env === 'preview'" />
+            <!-- SUQ: the footer right under the cards, as in the template -->
             <NavFooter />
+            <NavSideFooter />
           </slot>
         </div>
       </aside>

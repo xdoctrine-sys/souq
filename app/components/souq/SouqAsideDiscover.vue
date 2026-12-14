@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { mastodon } from 'masto'
 import type { SouqCategoryNode } from '~/types/souq'
+import { useSouqAsideRefresh } from '~/composables/souq/aside'
 import { souqDisplayName } from '~/composables/souq/listing'
 import { souqBrowsePath, useSouqTaxonomy } from '~/composables/souq/taxonomy'
 
@@ -11,7 +12,6 @@ import { souqBrowsePath, useSouqTaxonomy } from '~/composables/souq/taxonomy'
  * markets. Trends are fetched again every few minutes and when the tab comes back.
  */
 const SHOWN = 4
-const REFRESH_MS = 5 * 60 * 1000
 const NOT_ALNUM = /[^\p{L}\p{N}]/gu
 
 const { client } = useMasto()
@@ -49,10 +49,7 @@ async function loadTrends() {
   }
 }
 
-onMounted(loadTrends)
-useIntervalFn(loadTrends, REFRESH_MS)
-const visibility = useDocumentVisibility()
-watch(visibility, v => v === 'visible' && loadTrends())
+useSouqAsideRefresh(loadTrends)
 </script>
 
 <template>
