@@ -25,7 +25,7 @@ function handleShowCommit() {
     </template>
 
     <div flex="~ col gap4" w-full items-center justify-center my5>
-      <img :alt="$t('app_logo')" :src="`${''}/logo.svg`" w-24 h-24 class="rtl-flip">
+      <img :alt="$t('app_logo')" :src="`${''}/logo.svg`" w-24 h-24>
       <p text-lg>
         {{ $t('app_desc_short') }}
       </p>
@@ -128,7 +128,7 @@ function handleShowCommit() {
         external target="_blank"
       >
         <template #icon>
-          <img :src="`/avatars/${team.github}-60x60.png`" :alt="team.display" rounded-full w-8 h-8 height="32" width="32">
+          <div i-ri:github-fill w-8 h-8 />
         </template>
       </SettingsItem>
     </template>
