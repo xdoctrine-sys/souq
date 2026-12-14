@@ -79,3 +79,22 @@ export function getSouqHandle(account: mastodon.v1.Account): string {
     return souqRegionHandle(prefix, account.username)
   return getFullHandle(account)
 }
+
+const MASTODON_DEFAULT_AVATAR = '/avatars/original/missing.png'
+const MASTODON_DEFAULT_HEADER = '/headers/original/missing.png'
+
+/**
+ * SUQ: Mastodon gives accounts without a photo a fixed default image URL that
+ * browsers keep in cache for weeks. Show SUQ's own default images instead.
+ */
+export function souqAvatarUrl(url: string | null | undefined): string {
+  if (!url || url.endsWith(MASTODON_DEFAULT_AVATAR))
+    return '/suq-avatar-default.png'
+  return url
+}
+
+export function souqHeaderUrl(url: string | null | undefined): string {
+  if (!url || url.endsWith(MASTODON_DEFAULT_HEADER))
+    return '/suq-banner-default.png'
+  return url
+}

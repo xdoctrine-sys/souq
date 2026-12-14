@@ -11,7 +11,7 @@ const error = ref(false)
 
 const preferredMotion = usePreferredReducedMotion()
 const accountAvatarSrc = computed(() => {
-  return preferredMotion.value === 'reduce' ? (account?.avatarStatic ?? account.avatar) : account.avatar
+  return souqAvatarUrl(preferredMotion.value === 'reduce' ? (account?.avatarStatic ?? account.avatar) : account.avatar)
 })
 </script>
 
